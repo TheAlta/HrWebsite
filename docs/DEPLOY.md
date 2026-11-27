@@ -266,3 +266,31 @@ docker exec hrweb-staging-web-1 python manage.py prepare_load_test --cleanup
 
 - **تعداد پردازش‌گر:** `WEB_CONCURRENCY` در `.env` برابر «۲ × تعداد هسته‌ها + ۱» باشد.
 - **نتیجه‌ی محلی (اسپرینت ۶، REPORT #052):** هیچ خطایی در کار نبود و ظرفیت هم بیشتر از حد فروخته نشد (۵۰ قطعی و ۱۵۰ لیست انتظار). عدد سرعت روی سرور واقعی معتبر است، نه روی کامپیوتر محلی.
+
+## ۱۳. استقرار اولیه با IP — ۶ آذر ۱۴۰۵
+
+به درخواست مالک محصول، نسخه اولیه با محتوای خالی روی `https://185.141.168.54` فعال است. اتصال دامنه اصلی، سرویس‌ها و تکمیل محتوا در چک‌لیست انتشار نهایی `v1.0.0` باقی مانده‌اند.
+
+- سرور فعلی: Debian 12، دو هسته، حدود ۴ گیگابایت RAM.
+- کد مبنا: `7612f57` از اسپرینت UI؛ ادغام PR طراحی انجام نشده است. اصلاح Dockerfile برای دریافت بسته‌های Debian با HTTPS روی همین نسخه اعمال شد.
+- Docker از مخزن Debian و Compose نسخه `v2.32.4` از انتشار رسمی GitHub نصب شدند؛ مخزن رسمی بسته Docker پاسخ ۴۰۳ می‌داد. دریافت ایمیج‌ها از میرور است.
+- دریافت بسته‌های Debian با HTTP هنگام ساخت متوقف می‌شد؛ Dockerfile اکنون HTTPS، timeout و retry دارد.
+- تنظیمات Production و Staging: `/srv/hrweb/production/.env` و `/srv/hrweb/staging/.env`، با اسرار مستقل و دسترسی `600`.
+- پیکربندی موقت IP: `/srv/hrweb/Caddyfile.ip` و `/srv/hrweb/compose.ip.yml`. Caddy برای IP از Let's Encrypt با پروفایل `shortlived` گواهی می‌گیرد و خودکار تمدید می‌کند. پورت‌های ۸۰ و ۴۴۳ باید باز بمانند.
+- تا اتصال دامنه، `SEO_ALLOW_INDEXING=false` و هدر `X-Robots-Tag: noindex, nofollow` فعال‌اند.
+- تا تحویل اطلاعات درگاه، `PAYMENT_GATEWAY_ORDER` خالی است؛ درگاه ساختگی روی سرور فعال نمی‌شود. پیامک نیازمند کلید کاوه‌نگار است و ایمیل فعلاً backend غیرفعال دارد.
+- مسیر پنل تصادفی است. حساب مالک ساخته شده و ورود دومرحله‌ای اجباری است. اطلاعات دسترسی در فایل محلی `.env.production-access` نگهداری می‌شود. این فایل خارج از Git است.
+
+برای ساخت روی این سرور:
+
+```bash
+cd /srv/hrweb/app-production
+DOCKER_BUILDKIT=0 docker build --network host --target prod \
+  --build-arg PIP_INDEX_URL=https://pypi.org/simple -t hrweb-production:7612f57 .
+/srv/hrweb/activate-production.sh
+docker compose -f /srv/hrweb/compose.ip.yml -p hrweb-caddy up -d
+```
+
+بعد از تنظیم DNS، مقادیر دامنه در `.env` و Wagtail Sites را اصلاح کنید، پیکربندی Caddy دامنه‌محور بخش‌های قبل را فعال کنید و HTTPS و لینک‌های canonical را دوباره بررسی کنید. ایندکس فقط بعد از تکمیل چک‌لیست لانچ روشن شود.
+
+بکاپ روزانه ساعت ۰۲:۳۰ به وقت سرور در `/etc/cron.d/hrweb-backup` زمان‌بندی شده است. اولین بکاپ رمز‌شده در یک پایگاه داده موقت با موفقیت بازیابی شد. نسخه دستی خارج سرور در `private/deployment-backups/` و کلید بازیابی در `.env.production-backup-key` روی سیستم مالک نگهداری می‌شود. کپی خودکار به مقصد دوم باقی مانده است. پوشه‌ها و تنظیمات مستقل Staging آماده‌اند و راه‌اندازی آن باقی مانده است.
