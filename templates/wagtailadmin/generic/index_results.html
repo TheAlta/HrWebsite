@@ -1,0 +1,14 @@
+{% extends "wagtailadmin/generic/index_results.html" %}
+{% load wagtailadmin_tags %}
+
+{% block no_results_message %}
+    <div class="hr-workspace-empty">
+        {% icon name=header_icon|default:"list-ul" %}
+        {% if is_searching or is_filtering %}
+            <p>موردی مطابق جست‌وجو یا فیلتر پیدا نشد.</p>
+        {% else %}
+            <p>هنوز موردی ثبت نشده است.</p>
+            {% if add_url %}<a class="button button-secondary" href="{{ add_url }}">افزودن مورد</a>{% endif %}
+        {% endif %}
+    </div>
+{% endblock %}
