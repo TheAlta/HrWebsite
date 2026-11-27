@@ -10,7 +10,16 @@ class HomePage(BasePage):
 
     body = StreamField(HomeBlock(), blank=True, verbose_name="بخش‌ها")
 
-    content_panels = [*BasePage.content_panels, FieldPanel("body")]
+    content_panels = [
+        *BasePage.content_panels,
+        FieldPanel(
+            "body",
+            help_text=(
+                "ترتیب بخش‌ها در اینجا همان ترتیب نمایش در سایت است. "
+                "قبل از انتشار، از «پیش‌نمایش» ظاهر صفحه را در اندازه موبایل و دسکتاپ بررسی کنید."
+            ),
+        ),
+    ]
 
     max_count = 1
     parent_page_types = ["wagtailcore.Page"]

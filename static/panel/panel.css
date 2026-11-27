@@ -1,79 +1,76 @@
-/* The panel in the site's colours and font (REPORT #055). Wagtail reads these
-   variables for its sidebar, buttons and links; values come from frontend/main.css. */
-@font-face {
-  font-family: "Estedad";
-  src: url("../fonts/estedad/Estedad-Variable-fa.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
+/* The Wagtail skin uses the same brand tokens as the public site. */
 :root {
-  --w-font-sans: "Estedad", system-ui, sans-serif;
+  --w-font-sans: var(--az-font);
+  --w-color-primary: var(--az-navy);
+  --w-color-primary-200: var(--az-blue);
+  --w-color-secondary: var(--az-blue);
+  --w-color-focus: var(--az-gold);
 
-  /* Sidebar: the site's deep navy (REPORT #058) */
-  --w-color-primary: #14213d;
-  --w-color-primary-200: #2e4a7d;
-
-  /* Buttons and links: the site's accent, dark enough for white text (AA) */
-  --w-color-secondary: #2e4a7d;
-  --w-color-secondary-600: #1d3461;
-  --w-color-secondary-400: #5a74a8;
-  --w-color-secondary-100: #cfd9ec;
-  --w-color-secondary-75: #e1e7f2;
-  --w-color-secondary-50: #f0f3f9;
-
-  --w-color-focus: #c8a048;
-
-  --hr-panel-ink: #14213d;
-  --hr-panel-muted: #465879;
-  --hr-panel-paper: #f7f5f0;
-  --hr-panel-glass: rgb(255 255 255 / 72%);
-  --hr-panel-edge: rgb(46 74 125 / 18%);
-  --hr-panel-shadow: 0 12px 36px -24px #2e4a7d;
-  --hr-panel-backdrop:
-    radial-gradient(ellipse at 100% 0%, rgb(46 74 125 / 18%), transparent 60%),
-    radial-gradient(ellipse at 0% 75%, rgb(200 160 72 / 14%), transparent 60%);
+  --hr-panel-ink: var(--az-ink);
+  --hr-panel-muted: var(--az-muted);
+  --hr-panel-paper: var(--az-paper);
+  --hr-panel-glass: var(--az-panel);
+  --hr-panel-edge: var(--az-line);
+  --hr-panel-shadow: var(--az-shadow);
+  --hr-panel-backdrop: var(--az-backdrop);
 }
 
-.w-theme-dark {
-  --hr-panel-ink: #f7f5f0;
-  --hr-panel-muted: #c4cee2;
-  --hr-panel-paper: #101a30;
-  --hr-panel-glass: rgb(30 46 76 / 86%);
-  --hr-panel-edge: rgb(202 217 242 / 20%);
-}
+.w-theme-light { color-scheme: light; }
+.w-theme-dark { color-scheme: dark; }
+.w-theme-system { color-scheme: light dark; }
 
-@media (prefers-color-scheme: dark) {
-  .w-theme-system {
-    --hr-panel-ink: #f7f5f0;
-    --hr-panel-muted: #c4cee2;
-    --hr-panel-paper: #101a30;
-    --hr-panel-glass: rgb(30 46 76 / 86%);
-    --hr-panel-edge: rgb(202 217 242 / 20%);
-  }
+body:has(#wagtail-sidebar):not(.w-contrast-more) {
+  background: var(--az-backdrop) fixed;
 }
 
 body:not(.w-contrast-more) .sidebar {
-  --w-color-surface-menus: #14213d;
-  --w-color-surface-menu-item-active: #2e4a7d;
-  background: linear-gradient(165deg, #263e69, #14213d 55%, #101a30);
-}
-
-body:not(.w-contrast-more) .sidebar__inner {
+  --w-color-surface-menus: var(--az-popover);
+  --w-color-surface-menu-item-active: var(--az-selected);
+  --w-color-text-label-menus-active: var(--az-ink);
+  --w-color-text-label-menus-default: var(--az-muted);
+  color: var(--az-ink);
   background: transparent;
 }
 
-@media (min-width: 64rem) {
-  body:has(.hr-dashboard, .hr-workspace):not(.w-contrast-more) .sidebar:not(.sidebar--mobile) {
-    background: transparent;
-  }
+body:not(.w-contrast-more) .sidebar__inner {
+  border: 1px solid var(--az-line);
+  background: var(--az-panel);
+  backdrop-filter: var(--az-blur);
+  box-shadow: var(--az-shadow);
+}
 
-  body:has(.hr-dashboard, .hr-workspace):not(.w-contrast-more) .sidebar:not(.sidebar--mobile) .sidebar__inner {
+body:not(.w-contrast-more) .sidebar-menu-item--active {
+  border-inline-start-color: var(--az-gold);
+  text-shadow: none;
+}
+
+body:not(.w-contrast-more) :is(.sidebar-nav-toggle, .sidebar-close-menu-button) {
+  background: var(--az-panel);
+  color: var(--az-ink);
+}
+
+body:not(.w-contrast-more) :is(.w-slim-header, .w-header, .sidebar-panel) {
+  background: var(--az-panel);
+  border-color: var(--az-line);
+  backdrop-filter: var(--az-blur);
+}
+
+body:not(.w-contrast-more) :is(.w-slim-header-action-button, .w-slim-header .w-field__input > input) {
+  background: var(--az-glass);
+  color: var(--az-ink);
+  border-color: var(--az-line);
+  border-radius: var(--az-control-radius);
+}
+
+body:not(.w-contrast-more) :is(.w-slim-header-action-button, .w-slim-header .w-field__input > input):hover {
+  border-color: var(--az-link);
+}
+
+@media (min-width: 64rem) {
+  body:not(.w-contrast-more) .sidebar:not(.sidebar--mobile) .sidebar__inner {
     height: calc(100% - 1.5rem);
     margin: 0.75rem 0.4rem;
-    border-radius: 1.15rem;
-    background: linear-gradient(165deg, #263e69, #14213d 55%, #101a30);
-    box-shadow: 0 12px 30px -18px #14213d;
+    border-radius: var(--az-radius);
   }
 }
 
@@ -90,21 +87,17 @@ body:not(.w-contrast-more) .sidebar__inner {
   border-radius: inherit;
 }
 
-.content:has(.hr-dashboard, .hr-workspace, #w-editor-form),
+body:not(.w-contrast-more) #main.content-wrapper > .content,
 body.login:not(.w-contrast-more) {
-  background: var(--hr-panel-backdrop), var(--hr-panel-paper);
+  background: var(--hr-panel-backdrop) fixed, var(--hr-panel-paper);
 }
 
 body.login:not(.w-contrast-more) .login-form {
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px solid var(--hr-panel-edge);
-  border-radius: 1.35rem;
+  border-radius: var(--az-radius);
   background: var(--hr-panel-glass);
   box-shadow: var(--hr-panel-shadow);
-}
-
-.content:not(:has(.hr-dashboard)) :is(.w-header, header.nice-padding) {
-  background: var(--hr-panel-backdrop), var(--hr-panel-paper);
 }
 
 .content .listing tbody tr:hover {
@@ -142,7 +135,7 @@ body.login:not(.w-contrast-more) .login-form {
 .content #w-editor-form {
   padding: clamp(0.7rem, 2vw, 1.35rem);
   border: 1px solid var(--hr-panel-edge);
-  border-radius: 1.35rem;
+  border-radius: var(--az-radius);
   background: var(--hr-panel-glass);
   box-shadow: var(--hr-panel-shadow);
 }
@@ -245,11 +238,40 @@ body.login:not(.w-contrast-more) .login-form {
   place-items: center;
   width: 100%;
   height: 100%;
-  color: #f7f5f0;
+  color: var(--az-ink);
 }
 .panel-brand svg {
   width: 2.5rem;
   height: 2.5rem;
+}
+
+.sidebar .panel-brand {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  padding-inline: 0.4rem;
+}
+
+.panel-sidebar-identity {
+  display: grid;
+  min-width: 0;
+  text-align: start;
+  line-height: 1.5;
+  font-size: 0.75rem;
+}
+
+.panel-sidebar-identity > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-sidebar-identity > span {
+  color: var(--az-muted);
+}
+
+.sidebar--slim .panel-sidebar-identity {
+  display: none;
 }
 .login-logo .panel-brand {
   color: #14213d;

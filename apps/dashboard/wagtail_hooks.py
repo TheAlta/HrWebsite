@@ -203,7 +203,11 @@ class LeadsPanel(ListPanel):
 @hooks.register("insert_global_admin_css")
 def panel_colours():
     """The panel in the site's colours, font and logo (REPORT #055)."""
-    return format_html('<link rel="stylesheet" href="{}">', static("panel/panel.css"))
+    return format_html(
+        '<link rel="stylesheet" href="{}"><link rel="stylesheet" href="{}">',
+        static("css-theme/tokens.css"),
+        static("panel/panel.css"),
+    )
 
 
 @hooks.register("construct_homepage_summary_items")

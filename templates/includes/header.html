@@ -3,9 +3,9 @@
 <header class="site-header" x-data="siteHeader" :class="headerClass" @keydown.escape.window="closeMenu">
   <div class="container-page">
     <div class="surface header-bar">
-      <a href="/" class="flex shrink-0 items-center gap-2.5 font-semibold text-ink" aria-label="{{ site.brand_name }}، صفحه اصلی">
-        {% if site.logo %}{% image site.logo height-40 class="h-9 w-auto" alt="" %}{% else %}{% include "components/brand_mark.html" with class="size-9" %}{% endif %}
-        <span class="whitespace-nowrap">{{ site.brand_name }}</span>
+      <a href="/" class="flex min-w-0 items-center gap-2.5 font-semibold text-ink" aria-label="{{ site.brand_name }}، صفحه اصلی">
+        {% if site.logo %}{% image site.logo height-40 class="h-9 w-auto max-w-16 shrink-0 object-contain" alt="" %}{% else %}{% include "components/brand_mark.html" with class="size-9" %}{% endif %}
+        <span class="truncate">{{ site.brand_name }}</span>
       </a>
 
       <nav aria-label="منوی اصلی" class="hidden lg:block">
