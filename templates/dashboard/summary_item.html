@@ -1,5 +1,8 @@
-{% load wagtailadmin_tags %}
-<li>
-    {% icon name=icon %}
-    <a href="{{ url }}">{% load core_tags %}<span>{{ value|fa_digits }}</span> {{ label }}</a>
+{% load wagtailadmin_tags core_tags %}
+<li class="hr-summary-item">
+    <a href="{{ url }}">
+        <span class="hr-summary-label">{{ label }}</span>
+        <strong>{{ value|fa_digits }}</strong>
+        {% icon name=icon %}
+    </a>
 </li>

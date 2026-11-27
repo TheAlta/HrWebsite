@@ -1,5 +1,9 @@
 {# The panel's welcome line (apps/dashboard/wagtail_hooks.py, GreetingPanel) #}
 <section class="hr-greeting" aria-label="خوش‌آمد">
-    <h2>سلام {{ name }}</h2>
-    <p>{% if roles %}{{ roles }} · {% endif %}{{ today }}</p>
+    <div>
+        <span class="hr-dashboard-eyebrow">داشبورد مدیریت</span>
+        <h1 id="header-title">سلام {{ name }}</h1>
+        <p>{{ today }}</p>
+    </div>
+    {% if roles %}<span class="hr-role-chip">نقش: {{ roles }}</span>{% endif %}
 </section>

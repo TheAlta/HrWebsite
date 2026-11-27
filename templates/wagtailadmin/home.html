@@ -1,3 +1,39 @@
 {% extends "wagtailadmin/home.html" %}
-{# The panel's home greets with the brand name from Site Settings (REPORT #055) #}
-{% block branding_welcome %}{{ settings.content.SiteSettings.brand_name }}{% endblock %}
+{% load wagtailadmin_tags %}
+
+{% block content %}
+    {% component upgrade_notification %}
+    <div class="hr-dashboard">
+        <div class="hr-dashboard-toolbar">
+            <a class="hr-dashboard-brand" href="{% url 'wagtailadmin_home' %}">
+                {% include "components/brand_mark.html" %}
+                <span>{{ settings.content.SiteSettings.brand_name|default:site_name }}</span>
+            </a>
+            <a href="{% url 'wagtailadmin_account' %}">حساب کاربری</a>
+            <a href="/">مشاهده سایت</a>
+        </div>
+
+        {% for panel in panels %}
+            {% if panel.name == "dashboard_greeting" %}
+                {% component panel fallback_render_method=True %}
+            {% endif %}
+        {% endfor %}
+
+        {% component site_summary %}
+
+        <div class="hr-dashboard-panels">
+            {% for panel in panels %}
+                {% if panel.name != "dashboard_greeting" %}
+                    {% component panel fallback_render_method=True %}
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <form class="hr-dashboard-search" action="{% if root_page.pk %}{% url 'wagtailadmin_explore' root_page.pk %}{% else %}{% url 'wagtailadmin_explore_root' %}{% endif %}" method="get" role="search">
+            {% for field in search_form %}
+                {% formattedfield field=field sr_only_label=True icon="search" %}
+            {% endfor %}
+            <button class="button" type="submit">جست‌وجو</button>
+        </form>
+    </div>
+{% endblock %}

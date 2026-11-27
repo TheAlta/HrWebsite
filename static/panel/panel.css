@@ -23,6 +23,92 @@
   --w-color-secondary-50: #f0f3f9;
 
   --w-color-focus: #c8a048;
+
+  --hr-panel-ink: #14213d;
+  --hr-panel-muted: #465879;
+  --hr-panel-paper: #f7f5f0;
+  --hr-panel-glass: rgb(255 255 255 / 72%);
+  --hr-panel-edge: rgb(46 74 125 / 18%);
+  --hr-panel-shadow: 0 12px 36px -24px #2e4a7d;
+  --hr-panel-backdrop:
+    radial-gradient(ellipse at 100% 0%, rgb(46 74 125 / 18%), transparent 60%),
+    radial-gradient(ellipse at 0% 75%, rgb(200 160 72 / 14%), transparent 60%);
+}
+
+.w-theme-dark {
+  --hr-panel-ink: #f7f5f0;
+  --hr-panel-muted: #c4cee2;
+  --hr-panel-paper: #101a30;
+  --hr-panel-glass: rgb(30 46 76 / 86%);
+  --hr-panel-edge: rgb(202 217 242 / 20%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .w-theme-system {
+    --hr-panel-ink: #f7f5f0;
+    --hr-panel-muted: #c4cee2;
+    --hr-panel-paper: #101a30;
+    --hr-panel-glass: rgb(30 46 76 / 86%);
+    --hr-panel-edge: rgb(202 217 242 / 20%);
+  }
+}
+
+body:not(.w-contrast-more) .sidebar {
+  --w-color-surface-menus: #14213d;
+  --w-color-surface-menu-item-active: #2e4a7d;
+  background: linear-gradient(165deg, #263e69, #14213d 55%, #101a30);
+}
+
+body:not(.w-contrast-more) .sidebar__inner {
+  background: transparent;
+}
+
+@media (min-width: 64rem) {
+  body:has(.hr-dashboard):not(.w-contrast-more) .sidebar:not(.sidebar--mobile) {
+    background: transparent;
+  }
+
+  body:has(.hr-dashboard):not(.w-contrast-more) .sidebar:not(.sidebar--mobile) .sidebar__inner {
+    height: calc(100% - 1.5rem);
+    margin: 0.75rem 0.4rem;
+    border-radius: 1.15rem;
+    background: linear-gradient(165deg, #263e69, #14213d 55%, #101a30);
+    box-shadow: 0 12px 30px -18px #14213d;
+  }
+}
+
+.sidebar-main-menu__list {
+  padding-inline: 0.45rem;
+}
+
+.sidebar-main-menu__list .sidebar-menu-item {
+  margin-block: 0.2rem;
+  border-radius: 0.75rem;
+}
+
+.sidebar-main-menu__list .sidebar-menu-item__link {
+  border-radius: inherit;
+}
+
+.content:has(.hr-dashboard),
+body.login:not(.w-contrast-more) {
+  background: var(--hr-panel-backdrop), var(--hr-panel-paper);
+}
+
+body.login:not(.w-contrast-more) .login-form {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--hr-panel-edge);
+  border-radius: 1.35rem;
+  background: var(--hr-panel-glass);
+  box-shadow: var(--hr-panel-shadow);
+}
+
+.content:not(:has(.hr-dashboard)) :is(.w-header, header.nice-padding) {
+  background: var(--hr-panel-backdrop), var(--hr-panel-paper);
+}
+
+.content .listing tbody tr:hover {
+  background-color: var(--w-color-surface-field-inactive);
 }
 
 /* The site's logo in the sidebar, in place of Wagtail's bird */
@@ -48,23 +134,173 @@
   height: 4rem;
 }
 
-/* The panel's home page (apps/dashboard): the greeting and the two-week sales bars */
+.hr-dashboard {
+  max-width: 86rem;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: 4.25rem clamp(1rem, 4vw, 3.75rem) 3rem;
+  color: var(--hr-panel-ink);
+}
+
+.hr-dashboard-toolbar,
+.hr-dashboard-brand,
 .hr-greeting {
-  margin-bottom: 1.5rem;
-  padding: 1.25rem 1.5rem;
-  border-radius: 0.75rem;
-  background: linear-gradient(105deg, #14213d, #2e4a7d 60%, #8c6d2c);
-  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 }
-.hr-greeting h2 {
+
+.hr-dashboard-toolbar,
+.hr-dashboard .w-panel--dashboard,
+.hr-summary-item > a {
+  border: 1px solid var(--hr-panel-edge);
+  background: var(--hr-panel-glass);
+  box-shadow: var(--hr-panel-shadow);
+}
+
+.hr-dashboard-toolbar {
+  flex-wrap: wrap;
+  padding: 0.8rem 1.2rem;
+  border-radius: 1.3rem;
+}
+
+.hr-dashboard-brand {
+  margin-inline-end: auto;
+  font-weight: 800;
+}
+
+.hr-dashboard-brand svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.hr-greeting {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+}
+
+.hr-greeting h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
   font-weight: 700;
-  color: #fff;
+  color: inherit;
 }
+
 .hr-greeting p {
   margin: 0.25rem 0 0;
-  opacity: 0.9;
+  color: var(--hr-panel-muted);
+}
+
+.hr-dashboard-eyebrow,
+.hr-role-chip {
+  color: var(--hr-panel-muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.hr-role-chip {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--hr-panel-edge);
+  border-radius: 99rem;
+  background: var(--hr-panel-glass);
+}
+
+.hr-dashboard .hr-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.hr-dashboard .hr-summary-cards:empty,
+.hr-dashboard .hr-summary-content:empty {
+  display: none;
+}
+
+.hr-dashboard .hr-summary-content {
+  gap: 0.5rem 1.25rem;
+  margin-block: 0.8rem 1.15rem;
+}
+
+.hr-dashboard .hr-summary-content li {
+  margin: 0;
+}
+
+.hr-dashboard .hr-summary-item {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hr-dashboard .hr-summary-item > a {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-height: 6rem;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  color: var(--hr-panel-ink);
+  text-decoration: none;
+}
+
+.hr-dashboard .hr-summary-item > a:hover .hr-summary-label {
+  text-decoration: underline;
+}
+
+.hr-summary-label {
+  padding-inline-end: 1.65rem;
+  color: var(--hr-panel-muted);
+  font-size: 0.85rem;
+}
+
+.hr-summary-item strong {
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+
+.hr-summary-item .icon {
+  position: absolute;
+  inset-block-start: 0.9rem;
+  inset-inline-end: 1rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--hr-panel-muted);
+}
+
+.hr-dashboard-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.hr-dashboard-panels > :empty {
+  display: none;
+}
+
+.hr-dashboard .w-panel--dashboard {
+  min-width: 0;
+  margin-block: 0;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border-radius: 1.25rem;
+  overflow-x: auto;
+}
+
+.hr-dashboard-search {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 36rem;
+  margin-block-start: 1.5rem;
+}
+
+.hr-dashboard-search .w-field__wrapper {
+  flex: 1;
+  min-width: 0;
 }
 .hr-chart-total {
   font-weight: 700;
