@@ -1,6 +1,12 @@
 {% extends "wagtailadmin/generic/index_results.html" %}
 {% load wagtailadmin_tags %}
 
+{% block results %}
+    <div class="hr-table-frame" role="region" aria-label="جدول نتایج" tabindex="0">
+        {{ block.super }}
+    </div>
+{% endblock %}
+
 {% block no_results_message %}
     <div class="hr-workspace-empty">
         {% icon name=header_icon|default:"list-ul" %}

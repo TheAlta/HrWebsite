@@ -36,6 +36,22 @@ def test_greeting_names_the_person_and_their_role(client):
     assert SUPPORT in content
 
 
+def test_shared_admin_navigation_marks_active_page_and_hides_restricted_sections(client):
+    from bs4 import BeautifulSoup
+
+    client.force_login(staff(SUPPORT))
+    leads_url = reverse("leads:index")
+    booking_url = reverse("panel_bookings:index")
+    for url in (reverse("wagtailadmin_home"), booking_url):
+        response = client.get(url)
+        assert response.status_code == 200
+        html = BeautifulSoup(response.content, "html.parser")
+        links = html.select(".hr-admin-sidebar nav a")
+        assert booking_url in {link["href"] for link in links}
+        assert leads_url not in {link["href"] for link in links}
+        assert [link["href"] for link in links if link.get("aria-current") == "page"] == [url]
+
+
 def test_sales_chart_has_fourteen_days_and_only_for_sales(client):
     customer = get_user_model().objects.create_user("09121234567")
     order = orders.create_order(customer, [OrderLine(customer, "خدمت", 20_000_000)])

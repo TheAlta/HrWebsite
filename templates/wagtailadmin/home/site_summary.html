@@ -3,14 +3,14 @@
     <section class="w-summary hr-summary" aria-label="خلاصه وضعیت سایت">
         <ul class="w-summary__list hr-summary-cards">
             {% for item in summary_items %}
-                {% if item.template_name == "dashboard/summary_item.html" %}
+                {% if item.is_primary_card %}
                     {% component item %}
                 {% endif %}
             {% endfor %}
         </ul>
         <ul class="w-summary__list hr-summary-content">
             {% for item in summary_items %}
-                {% if item.template_name != "dashboard/summary_item.html" %}
+                {% if not item.is_primary_card %}
                     {% component item %}
                 {% endif %}
             {% endfor %}

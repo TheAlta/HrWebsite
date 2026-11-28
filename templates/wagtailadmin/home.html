@@ -4,15 +4,6 @@
 {% block content %}
     {% component upgrade_notification %}
     <div class="hr-dashboard">
-        <div class="hr-dashboard-toolbar">
-            <a class="hr-dashboard-brand" href="{% url 'wagtailadmin_home' %}">
-                {% include "components/brand_mark.html" %}
-                <span>{{ settings.content.SiteSettings.brand_name|default:site_name }}</span>
-            </a>
-            <a href="{% url 'wagtailadmin_account' %}">حساب کاربری</a>
-            <a href="/">مشاهده سایت</a>
-        </div>
-
         {% for panel in panels %}
             {% if panel.name == "dashboard_greeting" %}
                 {% component panel fallback_render_method=True %}

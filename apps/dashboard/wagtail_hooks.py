@@ -20,6 +20,7 @@ from apps.accounts.roles import FULL_ADMIN
 from apps.core import jalali
 from apps.core.money import format_toman
 from apps.core.text import to_fa_digits
+from apps.crm.models import Lead, LeadStatus
 from apps.orders.models import Order
 
 from . import stats
@@ -38,6 +39,7 @@ class CountItem(SummaryItem):
     label = ""
     url_name = ""
     query = ""
+    is_primary_card = True
 
     def is_shown(self):
         return self.request.user.has_perm(self.permission)
@@ -54,12 +56,16 @@ class NewLeadsItem(CountItem):
     order = 10
     permission = "crm.view_lead"
     icon = "user"
-    label = "سرنخ جدید"
+    label = "سرنخ‌های باز"
     url_name = "leads:index"
-    query = "status=new"
 
     def value(self):
-        return stats.new_leads().count()
+        return Lead.objects.exclude(status__in=(LeadStatus.WON, LeadStatus.LOST)).count()
+
+    def get_context_data(self, parent_context):
+        context = super().get_context_data(parent_context)
+        context["detail"] = f"{to_fa_digits(stats.new_leads().count())} سرنخ جدید"
+        return context
 
 
 class SessionsItem(CountItem):
@@ -91,13 +97,14 @@ class ShipmentsItem(CountItem):
     label = "کتاب در انتظار ارسال"
     url_name = "panel_shipments:index"
     query = "status=preparing"
+    is_primary_card = False
 
     def value(self):
         return stats.shipments_to_send().count()
 
 
 class SalesItem(CountItem):
-    order = 40
+    order = 23
     permission = SALES_PERMISSION
     icon = "table"
     label = f"فروش {to_fa_digits(SALES_DAYS)} روز اخیر"

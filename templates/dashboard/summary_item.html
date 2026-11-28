@@ -3,6 +3,7 @@
     <a href="{{ url }}">
         <span class="hr-summary-label">{{ label }}</span>
         <strong>{{ value|fa_digits }}</strong>
+        {% if detail %}<small>{{ detail }}</small>{% endif %}
         {% icon name=icon %}
     </a>
 </li>
