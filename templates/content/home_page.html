@@ -1,13 +1,20 @@
 {% extends "base.html" %}
 {% load wagtailcore_tags %}
 
+{# The home page shows its shapes at full strength; inner pages dim them a little #}
+{% block world %}{% include "includes/world.html" with world_class="" %}{% endblock %}
+
 {% block title %}{% firstof page.seo_title settings.content.SiteSettings.brand_name %}{% if settings.content.SiteSettings.tagline %} | {{ settings.content.SiteSettings.tagline }}{% endif %}{% endblock %}
 
 {% block content %}
 {% for block in page.body %}{% include_block block %}{% empty %}
 <section class="container-page section">
-  <h1 class="heading-1">{{ page.title }}</h1>
-  <p class="lead mt-3">بخش‌های صفحه اصلی را از پنل مدیریت اضافه کنید.</p>
+  <div class="panel-box p-6 sm:p-10">
+    <h1 class="heading-1">{{ page.title }}</h1>
+    {% if settings.content.SiteSettings.tagline %}
+    <p class="lead mt-3">{{ settings.content.SiteSettings.tagline }}</p>
+    {% endif %}
+  </div>
 </section>
 {% endfor %}
 {% endblock %}

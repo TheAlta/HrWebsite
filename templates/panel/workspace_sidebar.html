@@ -1,0 +1,16 @@
+{% load wagtailadmin_tags %}
+<aside class="hr-admin-sidebar" aria-label="ناوبری پنل">
+    <a class="hr-admin-profile" href="{% url 'wagtailadmin_account' %}">
+        <span class="hr-admin-avatar" aria-hidden="true">{% icon name="user" %}</span>
+        <span><strong>{{ display_name }}</strong>{% if role %}<small>{{ role }}</small>{% endif %}</span>
+    </a>
+    <nav aria-label="بخش‌های اصلی پنل">
+        {% for link in links %}
+            <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>
+                {% icon name=link.icon %}
+                <span>{{ link.label }}</span>
+                {% if link.count %}<span class="hr-admin-count">{{ link.count }}</span>{% endif %}
+            </a>
+        {% endfor %}
+    </nav>
+</aside>

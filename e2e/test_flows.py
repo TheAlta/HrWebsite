@@ -20,6 +20,15 @@ def assert_accessible(page):
     assert results.violations_count == 0, results.generate_report()
 
 
+def assert_conversion(page, event):
+    # The app marks handled conversions, including hidden ones. Use a locator
+    # assertion so waiting does not require page-side eval under the site's CSP.
+    expect(page.locator(f'[data-conversion="{event}"]')).to_have_attribute(
+        "data-conversion-sent", "1"
+    )
+    assert page.evaluate("() => window.dataLayer.map(entry => entry.event)") == [event]
+
+
 def test_consultation_form(page, site):
     page.goto(f"{site}/consultation/")
     assert_accessible(page)
@@ -36,8 +45,7 @@ def test_consultation_form(page, site):
     expect(page.get_by_text("درخواست شما ثبت شد", exact=True)).to_be_visible()
     lead = Lead.objects.get()
     assert lead.name == "مریم احمدی"
-    page.wait_for_function("window.dataLayer && window.dataLayer.length > 0")
-    assert page.evaluate("window.dataLayer.map(e => e.event)") == ["generate_lead"]
+    assert_conversion(page, "generate_lead")
 
 
 def test_booking_a_paid_session(page, site, login):
@@ -71,8 +79,7 @@ def test_buying_a_digital_book(page, site, login):
     login(next_url="/checkout/")
     page.get_by_role("button", name="پرداخت").click()
     pay_at_the_test_bank(page)
-    page.wait_for_function("window.dataLayer && window.dataLayer.length > 0")
-    assert page.evaluate("window.dataLayer.map(e => e.event)") == ["purchase"]
+    assert_conversion(page, "purchase")
 
     token = DownloadToken.objects.get()
     page.goto(f"{site}/account/downloads/")

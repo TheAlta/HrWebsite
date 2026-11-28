@@ -1,0 +1,43 @@
+{% extends "wagtailadmin/generic/index_results.html" %}
+{% load core_tags wagtailadmin_tags %}
+
+{% block before_results %}
+    {{ block.super }}
+    <div class="hr-lead-board-wrap">
+        <p class="hr-lead-board-caption">سرنخ‌های این صفحه بر اساس مرحله پیگیری</p>
+        <div class="hr-lead-board" role="region" aria-label="مراحل پیگیری سرنخ‌ها" tabindex="0">
+            {% for label, leads in lead_columns %}
+                <section class="hr-lead-column">
+                    <h2>{{ label }} <span>{{ leads|length|fa_digits }}</span></h2>
+                    {% for lead in leads %}
+                        <article class="hr-lead-card">
+                            <h3>
+                                {% if perms.crm.change_lead %}
+                                    <a href="{% url 'leads:edit' lead.pk %}">{{ lead.name }}</a>
+                                {% else %}
+                                    <a href="{% url 'leads:inspect' lead.pk %}">{{ lead.name }}</a>
+                                {% endif %}
+                            </h3>
+                            {% if lead.company %}<p>{{ lead.company }}</p>{% endif %}
+                            <p>{{ lead.get_type_display }} · {{ lead.created_at|jdate }}</p>
+                            {% if lead.mobile %}<bdi>{{ lead.mobile|fa_digits }}</bdi>{% endif %}
+                        </article>
+                    {% empty %}
+                        <p class="hr-lead-column-empty">سرنخی در این مرحله نیست.</p>
+                    {% endfor %}
+                </section>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block results %}
+    <details class="hr-lead-table">
+        <summary>نمای جدولی سرنخ‌ها</summary>
+        {{ block.super }}
+    </details>
+{% endblock %}
+
+{% block no_results_message %}
+    {% if is_searching or is_filtering %}{{ block.super }}{% endif %}
+{% endblock %}

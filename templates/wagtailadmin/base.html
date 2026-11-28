@@ -1,0 +1,22 @@
+{% extends "wagtailadmin/base.html" %}
+{% load panel_navigation %}
+
+{% block furniture %}
+    <div class="hr-admin-shell">
+        {% include "panel/workspace_toolbar.html" %}
+        <div class="hr-admin-layout">
+            {% workspace_sidebar %}
+            {{ block.super }}
+        </div>
+    </div>
+{% endblock %}
+
+{% block branding_logo %}
+    <span class="panel-brand">
+        {% include "components/brand_mark.html" %}
+        <span class="panel-sidebar-identity">
+            <strong>{{ request.user.get_short_name|default:request.user.get_username }}</strong>
+            <span>{{ settings.content.SiteSettings.brand_name|default:"پنل مدیریت" }}</span>
+        </span>
+    </span>
+{% endblock %}

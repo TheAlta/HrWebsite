@@ -1,0 +1,12 @@
+<header class="hr-dashboard-toolbar hr-admin-toolbar">
+    <a class="hr-dashboard-brand" href="{% url 'wagtailadmin_home' %}">
+        {% include "components/brand_mark.html" %}
+        <span>{{ settings.content.SiteSettings.brand_name|default:"پنل مدیریت" }}</span>
+    </a>
+    <a href="{% url 'wagtailadmin_account' %}">حساب کاربری</a>
+    <a href="/">مشاهده سایت</a>
+    <details class="hr-admin-tools">
+        <summary>همه ابزارها</summary>
+        <p>برای بستن منوی کامل، دوباره همین گزینه را انتخاب کنید.</p>
+    </details>
+</header>

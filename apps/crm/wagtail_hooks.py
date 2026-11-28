@@ -5,7 +5,7 @@ from wagtail.permissions import register_permission_policy
 
 from apps.core.admin_policies import NoManualAddPolicy
 
-from .models import Lead
+from .models import Lead, LeadStatus
 
 EXPORT_HEADINGS = {
     "created_at": "زمان ثبت",
@@ -24,6 +24,15 @@ EXPORT_HEADINGS = {
 
 class LeadIndexView(IndexView):
     export_headings = EXPORT_HEADINGS
+    results_template_name = "crm/panel_lead_results.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        columns = {status: [] for status in LeadStatus.values}
+        for lead in context["object_list"]:
+            columns.setdefault(lead.status, []).append(lead)
+        context["lead_columns"] = [(label, columns[status]) for status, label in LeadStatus.choices]
+        return context
 
 
 class LeadViewSet(ModelViewSet):
