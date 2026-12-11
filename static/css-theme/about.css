@@ -1,0 +1,67 @@
+.about-intro {
+  position: relative;
+  margin-block-start: 1.5rem;
+  padding: clamp(1.25rem, 3.2vw, 2.75rem);
+  border: 1px solid var(--az-line);
+  border-radius: var(--az-radius);
+  background: linear-gradient(115deg, transparent 65%, color-mix(in srgb, var(--az-gold) 8%, transparent)), var(--az-glass);
+  box-shadow: var(--az-shadow);
+  line-height: 2.1;
+}
+
+.about-intro::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1px;
+  inset-block-start: 1.75rem;
+  width: 3px;
+  height: 2.75rem;
+  border-radius: 2px;
+  background: var(--az-gold);
+}
+
+.about-intro p { max-inline-size: 76ch; }
+.about-intro p + p { margin-block-start: .65em; }
+.about-intro p:empty { display: none; }
+.about-intro p:empty + p { margin-block-start: 0; }
+.about-intro a, .about-work-card a { color: var(--az-link); text-decoration: underline; }
+::highlight(about-untyped) { color: transparent; }
+
+.about-work + .about-work { margin-block-start: clamp(2.5rem, 6vw, 5rem); }
+.about-work-heading {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin-block-end: 1.25rem;
+  color: var(--az-ink);
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-weight: 750;
+  line-height: 1.65;
+}
+.about-work-heading::before {
+  content: "";
+  flex: 0 0 1.65rem;
+  height: 2px;
+  align-self: start;
+  margin-block-start: .85em;
+  background: var(--az-gold);
+}
+.about-work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(.75rem, 1.5vw, 1.25rem);
+}
+.about-work-card {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--az-line);
+  border-radius: 1rem;
+  background: var(--az-glass);
+  overflow-wrap: anywhere;
+}
+.about-work-card h3 { font-size: 1.08rem; font-weight: 700; color: var(--az-ink); }
+.about-work-card p { color: var(--az-muted); line-height: 1.85; }
+.about-work-card h3 + p { margin-block-start: .4rem; }
+@media print {
+  ::highlight(about-untyped) { color: inherit; }
+  .about-work-card { break-inside: avoid; }
+}

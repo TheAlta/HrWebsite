@@ -1,31 +1,55 @@
 {% extends "base.html" %}
-{% load wagtailcore_tags wagtailimages_tags core_tags %}
+{% load static wagtailcore_tags wagtailimages_tags core_tags about_tags %}
+
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css-theme/about.css' %}">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/about.js' %}" defer></script>{% endblock %}
 
 {% block content %}
 <section class="under-header relative isolate">
-  <div class="container-page grid items-center gap-10 pt-10 pb-12 sm:pt-14 lg:grid-cols-[1fr_auto]">
+  <div class="container-page grid items-center gap-10 pt-10 pb-12 sm:pt-14 {% if page.photo %}lg:grid-cols-[1fr_auto]{% endif %}">
     <div>
       {% include "components/breadcrumbs.html" %}
       <h1 class="heading-1 mt-4">{% firstof page.headline page.title %}</h1>
-      {% if page.intro %}<div class="lead mt-4 max-w-2xl">{{ page.intro|richtext }}</div>{% endif %}
+      {% if page.intro %}<div class="about-intro lead" data-about-intro>{{ page.intro|richtext }}</div>{% endif %}
+      {% if page.resume or settings.content.SiteSettings.cta_page %}
       <div class="mt-6 flex flex-wrap gap-3">
         {% if page.resume %}<a href="{{ page.resume.url }}" class="btn btn-secondary">{% include "components/icon.html" with name="download" size="18" %}دانلود رزومه</a>{% endif %}
         {% if settings.content.SiteSettings.cta_page %}<a href="{% pageurl settings.content.SiteSettings.cta_page %}" class="btn btn-primary">{{ settings.content.SiteSettings.cta_label }}</a>{% endif %}
       </div>
+      {% endif %}
     </div>
     {% if page.photo %}{% picture page.photo format-{avif,webp,jpeg} fill-400x480 class="w-full max-w-xs justify-self-center rounded-[2rem] object-cover shadow-float" alt=page.title fetchpriority="high" %}{% endif %}
   </div>
 </section>
 
-<div class="container-page grid gap-12 py-12 lg:grid-cols-[1fr_20rem]">
-  <article>
+<div class="container-page grid gap-12 pb-12 {% if page.expertise or page.credentials %}lg:grid-cols-[1fr_20rem]{% endif %}">
+  <article class="min-w-0">
     {% if page.intro_video %}
       {% include "blocks/video.html" with embed=page.intro_video value=None %}
     {% endif %}
-    {% for block in page.body %}{% include_block block %}{% endfor %}
+    {% for block in page.body %}
+      {% if block.block_type == "paragraph" %}
+        {% for part in block.value|experience_parts %}
+          {% if part.entries %}
+            <section class="about-work">
+              <h2 class="about-work-heading">{{ part.heading }}</h2>
+              <ul class="about-work-grid">
+                {% for entry in part.entries %}
+                  <li class="about-work-card">
+                    {% if entry.formatted %}{{ entry.formatted|richtext }}{% else %}
+                      <h3>{{ entry.name }}</h3><p>{{ entry.detail }}</p>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </section>
+          {% else %}<div class="prose-fa">{{ part.prose|richtext }}</div>{% endif %}
+        {% endfor %}
+      {% else %}{% include_block block %}{% endif %}
+    {% endfor %}
   </article>
 
-  <aside class="space-y-8">
+  {% if page.expertise or page.credentials %}<aside class="space-y-8">
     {% if page.expertise %}
     <section class="card"><div class="card-body">
       <h2 class="card-title">تخصص‌ها</h2>
@@ -44,7 +68,7 @@
       </ul>
     </div></section>
     {% endif %}
-  </aside>
+  </aside>{% endif %}
 </div>
 
 {% if team %}
