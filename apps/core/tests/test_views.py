@@ -1,5 +1,7 @@
 import pytest
+from bs4 import BeautifulSoup
 from django_q.tasks import async_task, result
+from wagtail.models import Site
 
 pytestmark = pytest.mark.django_db
 
@@ -15,12 +17,13 @@ def test_healthz_rejects_post(client):
 
 
 def test_home_page_renders_rtl_persian(client):
-    # Without sections the home page shows a hint for the editor (sprint 1)
+    # An empty public home shows its configured title.
     response = client.get("/")
     assert response.status_code == 200
     html = response.content.decode()
     assert 'dir="rtl"' in html
-    assert "بخش‌های صفحه اصلی را از پنل مدیریت اضافه کنید" in html
+    title = Site.objects.get(is_default_site=True).root_page.title
+    assert BeautifulSoup(html, "html.parser").select_one("main h1").get_text(strip=True) == title
 
 
 def test_unknown_url_gives_persian_404(client):
