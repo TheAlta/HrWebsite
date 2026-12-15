@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.html import format_html_join
 from modelcluster.fields import ParentalKey
 from modelcluster.models import ClusterableModel
 from wagtail.admin.forms import WagtailAdminModelForm
@@ -36,6 +37,13 @@ class LeadAdminForm(WagtailAdminModelForm):
             if form.instance.pk is None and form.has_changed() and self.for_user:
                 form.instance.author = self.for_user
         return super().save(commit)
+
+
+class LeadDetailsPanel(FieldPanel):
+    def format_value_for_display(self, value):
+        return format_html_join(
+            "", "<div><strong>{}</strong> — {}</div>", Lead(payload=value).payload_display()
+        )
 
 
 class Lead(ClusterableModel):
@@ -79,7 +87,7 @@ class Lead(ClusterableModel):
             ],
             heading="متقاضی",
         ),
-        FieldPanel("answers", heading="جزئیات درخواست", read_only=True),
+        LeadDetailsPanel("payload", heading="جزئیات درخواست", read_only=True),
         MultiFieldPanel(
             [FieldPanel("source_url", read_only=True), FieldPanel("utm", read_only=True)],
             heading="منبع",
@@ -95,10 +103,6 @@ class Lead(ClusterableModel):
 
     def __str__(self):
         return f"{self.name} — {self.get_type_display()}"
-
-    @property
-    def answers(self):
-        return " | ".join(f"{key}: {value}" for key, value in self.payload_display())
 
     def payload_display(self):
         """Readable lines of the form answers, for emails and the panel."""

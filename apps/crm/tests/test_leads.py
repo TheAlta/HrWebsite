@@ -75,7 +75,7 @@ def test_individual_request(client, demo_site, settings):
         {**CALLBACK, "audience": "individual", "service": "career", "company": "stale"},
     )
     lead = Lead.objects.get()
-    assert not lead.company and "۲٬۵۰۰٬۰۰۰" in lead.answers
+    assert not lead.company and "۲٬۵۰۰٬۰۰۰" in lead.payload["service"]
     assert mail.outbox[-1].to == ["advisor@example.com"]
     assert lead.payload["service"] in mail.outbox[-1].body
 

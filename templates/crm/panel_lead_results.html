@@ -19,6 +19,7 @@
                                 {% endif %}
                             </h3>
                             {% if lead.company %}<p>{{ lead.company }}</p>{% endif %}
+                            {% if lead.payload.service %}<p>{{ lead.payload.service }}</p>{% endif %}
                             <p>{{ lead.get_type_display }} · {{ lead.created_at|jdate }}</p>
                             {% if lead.mobile %}<bdi>{{ lead.mobile|fa_digits }}</bdi>{% endif %}
                         </article>
