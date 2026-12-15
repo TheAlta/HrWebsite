@@ -38,7 +38,7 @@ def browser_context_args(request, browser_context_args):
 
 
 @pytest.fixture
-def site(live_server, settings):
+def site(live_server, settings, django_db_serialized_rollback):
     """The sample site from `seed_demo`, served by a live server."""
     settings.ALLOW_SEED_DEMO = True
     call_command("seed_demo", verbosity=0)
