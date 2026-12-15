@@ -14,7 +14,7 @@
       <article class="tile flex gap-4 p-5">
         <span class="icon-disc size-11">{% if session.mode == "phone" %}{% include "components/icon.html" with name="phone" size="18" %}{% elif session.mode == "in_person" %}{% include "components/icon.html" with name="map" size="18" %}{% else %}{% include "components/icon.html" with name="video" size="18" %}{% endif %}</span>
         <div class="flex flex-1 flex-col gap-1">
-          <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
             <h3 class="font-semibold text-ink"><a href="{{ slots_url }}" class="transition-colors hover:text-accent-ink">{{ session.title }}</a></h3>
             <span class="text-sm whitespace-nowrap text-ink-2">{% if session.price %}{{ session.price|toman }}{% else %}رایگان{% endif %}</span>
           </div>

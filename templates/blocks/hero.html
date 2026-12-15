@@ -6,9 +6,9 @@
   <div class="container-page hero-grid">
     <div>
       {% if value.eyebrow %}<p class="kicker surface">{% include "components/icon.html" with name="asterisk" size="14" class="kicker-star" %}{{ value.eyebrow }}</p>{% endif %}
-      <h1 class="hero-title">{% if parts %}{{ parts.0 }}<span class="scrib">{{ parts.1 }}{% include "components/scribble.html" %}</span>{{ parts.2 }}{% else %}{{ value.title }}{% endif %}</h1>
+      <h1 class="hero-title">{% if parts %}{{ parts.0|linebreaksbr }}<span class="scrib">{{ parts.1 }}{% include "components/scribble.html" %}</span>{{ parts.2|linebreaksbr }}{% else %}{{ value.title|linebreaksbr }}{% endif %}</h1>
       {% if value.quote %}<p class="hero-after">{{ value.quote }}</p>{% endif %}
-      {% if value.subtitle %}<p class="lead mt-4 max-w-[33rem]">{{ value.subtitle }}</p>{% endif %}
+      {% if value.subtitle %}<p class="lead mt-4 max-w-[33rem]">{{ value.subtitle|linebreaksbr }}</p>{% endif %}
       {% if value.buttons %}
       <div class="mt-8 flex flex-wrap gap-3">
         {% for button in value.buttons %}<a href="{{ button.href }}" class="btn {% if button.style == 'secondary' %}btn-secondary{% else %}btn-primary{% endif %}">{{ button.label }}{% if button.style == 'secondary' %} {% include "components/icon.html" with name="arrow" size="16" %}{% endif %}</a>{% endfor %}
