@@ -17,6 +17,11 @@ from apps.orders.models import Order, OrderItem
 pytestmark = pytest.mark.django_db
 
 
+@pytest.fixture(autouse=True)
+def online_booking(settings):
+    settings.MANUAL_CONSULTATIONS = False
+
+
 def sms_templates(mobile="09121234567"):
     return [m["params"] for m in CapturingSMS.outbox if m["to"] == mobile]
 

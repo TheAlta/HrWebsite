@@ -158,6 +158,8 @@ STORAGES = {
 
 # Email
 EMAIL_CONFIG = env.email_url("EMAIL_URL", default="consolemail://")
+CONSULTATION_NOTIFY_EMAIL = env("CONSULTATION_NOTIFY_EMAIL", default="")
+MANUAL_CONSULTATIONS = env.bool("MANUAL_CONSULTATIONS", default=True)
 vars().update(EMAIL_CONFIG)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@localhost")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL

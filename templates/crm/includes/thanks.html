@@ -5,6 +5,9 @@
     {% if kind == "download" %}
       <p class="card-title">فایل آماده است</p>
       {% if document %}<a href="{{ document.url }}" class="btn btn-primary">{% include "components/icon.html" with name="download" size="18" %}دانلود {{ document.title }}</a>{% endif %}
+    {% elif kind == "consultation" %}
+      <p class="card-title">درخواست شما ثبت شد</p>
+      <p class="muted">برای هماهنگی زمان جلسه و در صورت نیاز پرداخت، با شما تماس می‌گیریم یا پیام می‌دهیم.</p>
     {% elif kind == "callback" %}
       <p class="card-title">درخواست شما ثبت شد</p>
       <p class="muted">به‌زودی با شما تماس می‌گیرم.</p>

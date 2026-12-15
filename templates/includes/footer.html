@@ -4,7 +4,7 @@
   <div class="container-page">
   <div class="surface grid gap-10 rounded-[1.75rem] p-7 sm:grid-cols-2 sm:p-9 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-[1.5fr]">
     <div class="sm:col-span-2 lg:col-span-1">
-      <a href="/" class="flex items-center gap-2.5 font-semibold text-ink">
+      <a href="/" class="flex items-center gap-2.5 font-semibold text-ink" aria-label="{{ site.brand_name }}، صفحه اصلی">
         {% if site.logo %}{% image site.logo height-40 class="h-10 w-auto" alt="" %}{% else %}{% include "components/brand_mark.html" %}{% endif %}
         {{ site.brand_name }}
       </a>

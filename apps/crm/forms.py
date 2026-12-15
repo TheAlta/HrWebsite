@@ -42,6 +42,7 @@ DELIVERY = [("in_person", "حضوری"), ("online", "آنلاین"), ("hybrid", 
 
 # Labels for payload keys, used when showing a lead in emails and the panel
 PAYLOAD_LABELS = {
+    "service": "خدمت و تعرفه",
     "audience": "نوع",
     "topics": "موضوع‌ها",
     "description": "توضیح",
@@ -107,6 +108,37 @@ class CallbackForm(LeadForm):
         del self.fields["email"]
 
 
+# Keep the quoted price in each lead, even if future tariffs change.
+CONSULTATIONS = {
+    "intro": ("both", "تماس آشنایی", "۲۰ دقیقه", "رایگان"),
+    "career": ("individual", "مشاورهٔ شغلی فردی آنلاین", "۶۰ دقیقه", "۲٬۵۰۰٬۰۰۰ تومان"),
+    "case": (
+        "corporate",
+        "مشاورهٔ آنلاین منابع انسانی برای مدیران ارشد و عالی",
+        "بررسی موردی · ۶۰ دقیقه",
+        "۳٬۵۰۰٬۰۰۰ تا ۳٬۸۰۰٬۰۰۰ تومان",
+    ),
+    "onsite": (
+        "corporate",
+        "مشاورهٔ حضوری منابع انسانی برای مدیران ارشد و عالی",
+        "۹۰ دقیقه",
+        "۴٬۵۰۰٬۰۰۰ تومان",
+    ),
+    "interview": (
+        "corporate",
+        "پکیج مسیر شغلی و مصاحبه",
+        "۲ جلسهٔ آنلاین، بررسی رزومه و تمرین مصاحبه",
+        "۵٬۰۰۰٬۰۰۰ تومان",
+    ),
+    "coaching": (
+        "corporate",
+        "پکیج کوچینگ ماهانهٔ مدیران",
+        "۴ جلسهٔ ۶۰ دقیقه‌ای و پشتیبانی آنلاین بین جلسات",
+        "۲۰٬۰۰۰٬۰۰۰ تومان",
+    ),
+}
+
+
 class ConsultationForm(LeadForm):
     """Multi-step consultation request (LEAD-1). Steps are grouped in the template."""
 
@@ -118,8 +150,15 @@ class ConsultationForm(LeadForm):
         widget=forms.RadioSelect,
         initial="corporate",
     )
+    service = forms.ChoiceField(
+        label="خدمت موردنظر",
+        choices=[(key, " · ".join(parts[1:])) for key, parts in CONSULTATIONS.items()],
+        widget=forms.RadioSelect,
+        error_messages={"required": "یکی از خدمات را انتخاب کنید."},
+    )
+    services = CONSULTATIONS
     topics = forms.MultipleChoiceField(
-        label="در چه زمینه‌ای؟", choices=TOPICS, widget=forms.CheckboxSelectMultiple
+        required=False, label="در چه زمینه‌ای؟", choices=TOPICS, widget=forms.CheckboxSelectMultiple
     )
     description = forms.CharField(
         label="کمی توضیح دهید",
@@ -127,19 +166,24 @@ class ConsultationForm(LeadForm):
         max_length=2000,
         widget=forms.Textarea(attrs={"rows": 4}),
     )
-    company = forms.CharField(label="نام سازمان", required=False, max_length=200)
+    company = forms.CharField(label="نام سازمان (الزامی)", required=False, max_length=200)
     company_size = forms.ChoiceField(label="اندازه سازمان", choices=COMPANY_SIZES, required=False)
     timeframe = forms.ChoiceField(label="چه زمانی؟", choices=TIMEFRAMES, required=False)
 
     # Field order defines the steps: need → organisation → contact
     STEPS = [
-        ("نیاز شما", ["audience", "topics", "description"]),
-        ("سازمان و زمان", ["company", "company_size", "timeframe"]),
+        ("نوع مشاوره", ["audience", "service"]),
+        ("جزئیات", ["company", "company_size", "timeframe", "topics", "description"]),
         ("اطلاعات تماس", ["name", "mobile", "email", "marketing_consent"]),
     ]
 
     def clean(self):
         data = super().clean()
+        service = data.get("service")
+        if service and CONSULTATIONS[service][0] not in ("both", data.get("audience")):
+            self.add_error("service", "این خدمت برای نوع مشاورهٔ انتخابی در دسترس نیست.")
+        if data.get("audience") == "individual":
+            data["company"] = data["company_size"] = ""
         if data.get("audience") == "corporate" and not data.get("company"):
             self.add_error("company", "برای درخواست سازمانی، نام سازمان را بنویسید.")
         return data

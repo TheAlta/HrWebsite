@@ -33,9 +33,10 @@ def test_consultation_form(page, site):
     page.goto(f"{site}/consultation/")
     assert_accessible(page)
     form = page.locator("#consultation-form")  # the footer has its own mobile field
-    form.get_by_text("سازمانم").click()
-    form.get_by_text("ارزیابی عملکرد").first.click()
+    form.get_by_text("سازمانی", exact=True).click()
+    form.get_by_text("تماس آشنایی", exact=True).click()
     form.get_by_role("button", name="مرحله بعد").click()
+    form.get_by_text("ارزیابی عملکرد").first.click()
     form.get_by_label("نام سازمان").fill("شرکت نمونه")
     form.get_by_role("button", name="مرحله بعد").click()
     form.get_by_label("نام و نام خانوادگی").fill("مریم احمدی")
@@ -48,7 +49,8 @@ def test_consultation_form(page, site):
     assert_conversion(page, "generate_lead")
 
 
-def test_booking_a_paid_session(page, site, login):
+def test_booking_a_paid_session(page, site, login, settings):
+    settings.MANUAL_CONSULTATIONS = False
     login(next_url="/booking/")
     assert_accessible(page)
     page.get_by_role("link", name="انتخاب زمان").first.click()

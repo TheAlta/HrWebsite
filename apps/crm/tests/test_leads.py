@@ -15,6 +15,7 @@ pytestmark = pytest.mark.django_db
 
 CALLBACK = {"name": "علي رضايي", "mobile": "۰۹۳۵ ۱۱۱ ۲۲۳۳"}
 CONSULTATION = {
+    "service": "intro",
     "audience": "corporate",
     "topics": ["performance", "training"],
     "company": "شرکت نمونه",
@@ -55,11 +56,34 @@ def test_consultation_payload_uses_readable_labels(client, demo_site):
     lead = Lead.objects.get()
     assert lead.company == "شرکت نمونه" and lead.marketing_consent
     assert lead.payload == {
+        "service": "تماس آشنایی · ۲۰ دقیقه · رایگان",
         "audience": "سازمانم",
         "topics": ["ارزیابی عملکرد", "آموزش و توسعه"],
         "company_size": "۵۱ تا ۲۰۰ نفر",
         "timeframe": "هرچه زودتر",
     }
+
+
+def test_individual_request(client, demo_site, settings):
+    settings.MANUAL_CONSULTATIONS = True
+    settings.CONSULTATION_NOTIFY_EMAIL = "advisor@example.com"
+    response = client.get("/booking/")
+    assert response.url == "/consultation/?audience=individual#consultation-form"
+    post(
+        client,
+        "consultation",
+        {**CALLBACK, "audience": "individual", "service": "career", "company": "stale"},
+    )
+    lead = Lead.objects.get()
+    assert not lead.company and "۲٬۵۰۰٬۰۰۰" in lead.answers
+    assert mail.outbox[-1].to == ["advisor@example.com"]
+    assert lead.payload["service"] in mail.outbox[-1].body
+
+
+def test_reject_wrong_service(client, demo_site):
+    for audience, service in [("corporate", "career"), ("individual", "case"), ("individual", "")]:
+        post(client, "consultation", {**CONSULTATION, "audience": audience, "service": service})
+    assert not Lead.objects.exists()
 
 
 def test_corporate_consultation_requires_company_and_reopens_that_step(client, demo_site):
@@ -149,7 +173,7 @@ def test_a_sent_form_reports_a_conversion(client, demo_site):
 
 
 def test_errors_without_javascript_render_consultation_page(client, demo_site):
-    response = post(client, "consultation", {**CONSULTATION, "topics": []}, htmx=False)
+    response = post(client, "consultation", {**CONSULTATION, "service": ""}, htmx=False)
     html = response.content.decode()
     assert "<html" in html and "درخواست مشاوره" in html and "field-error" in html
 
@@ -212,6 +236,13 @@ def admin_client(client, demo_site):
     admin = get_user_model().objects.create_superuser("09120000000", password="x-pass-123")
     client.force_login(admin)
     return client
+
+
+def test_consultation_details_in_panel(admin_client):
+    post(admin_client, "consultation", {**CONSULTATION, "service": "coaching"})
+    lead = Lead.objects.get()
+    html = admin_client.get(f"/panel/leads/edit/{lead.pk}/").content.decode()
+    assert "کوچینگ ماهانه" in html and "۲۰٬۰۰۰٬۰۰۰" in html and lead.mobile in html
 
 
 def test_panel_lists_and_exports_leads(admin_client):

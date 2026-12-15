@@ -79,7 +79,7 @@ class Lead(ClusterableModel):
             ],
             heading="متقاضی",
         ),
-        FieldPanel("payload", read_only=True),
+        FieldPanel("answers", heading="جزئیات درخواست", read_only=True),
         MultiFieldPanel(
             [FieldPanel("source_url", read_only=True), FieldPanel("utm", read_only=True)],
             heading="منبع",
@@ -95,6 +95,10 @@ class Lead(ClusterableModel):
 
     def __str__(self):
         return f"{self.name} — {self.get_type_display()}"
+
+    @property
+    def answers(self):
+        return " | ".join(f"{key}: {value}" for key, value in self.payload_display())
 
     def payload_display(self):
         """Readable lines of the form answers, for emails and the panel."""
@@ -169,6 +173,8 @@ class ConsultationPage(BasePage):
         from .forms import TOPICS
 
         initial = {}
+        if request.GET.get("audience") == "individual":
+            initial["audience"] = "individual"
         topic = request.GET.get("topic")
         if topic in dict(TOPICS):
             initial.update(topics=[topic], audience="corporate")
