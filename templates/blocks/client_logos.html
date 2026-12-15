@@ -5,7 +5,7 @@
     <div class="seen surface">
       {% if value.title %}<p class="seen-label">{{ value.title }}</p>{% endif %}
       <div class="marquee">
-        <div class="marquee-track">
+        <div class="marquee-track" data-count="{{ clients|length }}">
           <ul class="marquee-list">{% for client in clients %}<li>{{ client.name }}</li>{% endfor %}</ul>
           <ul class="marquee-list" aria-hidden="true">{% for client in clients %}<li>{{ client.name }}</li>{% endfor %}</ul>
         </div>

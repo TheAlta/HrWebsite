@@ -1008,11 +1008,18 @@
     @apply min-w-0 flex-1 overflow-hidden py-4;
   }
   .marquee-track {
-    animation: marquee 38s linear infinite;
+    animation: marquee 90s linear infinite;
     @apply flex w-max;
   }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
+  @supports (animation-duration: calc(attr(data-count type(<number>)) * 1s)) {
+    .marquee-track {
+      animation-duration: max(45s, calc(attr(data-count type(<number>)) * 4s));
+    }
+  }
+  @media (hover: hover) {
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
   }
   .marquee-list {
     @apply flex;

@@ -9,13 +9,6 @@
         {{ site.brand_name }}
       </a>
       {% if site.footer_text %}<p class="mt-3 max-w-sm text-sm leading-7 text-ink-3">{{ site.footer_text|linebreaksbr }}</p>{% elif site.tagline %}<p class="mt-3 text-sm text-ink-3">{{ site.tagline }}</p>{% endif %}
-      {% if site.social_links %}
-      <ul class="mt-4 flex flex-wrap gap-2" aria-label="شبکه‌های اجتماعی">
-        {% for link in site.social_links %}
-        <li><a href="{{ link.url }}" class="btn btn-secondary btn-sm" rel="noopener" target="_blank">{% include "components/icon.html" with name=link.key size="16" %}{{ link.label }}</a></li>
-        {% endfor %}
-      </ul>
-      {% endif %}
     </div>
 
     {% for item in site.main_menu %}{% if item.block_type == "group" %}
@@ -38,6 +31,9 @@
     <div>
       <h2 class="footer-heading">تماس</h2>
       <ul class="footer-links">
+        {% for link in site.social_links %}
+          <li><a href="{{ link.url }}" class="btn btn-secondary btn-sm" rel="noopener noreferrer" target="_blank">{% include "components/icon.html" with name=link.key size="16" %}{{ link.label }}</a></li>
+        {% endfor %}
         {% if site.phone %}<li><a href="tel:{{ site.phone|cut:' ' }}" class="inline-flex items-center gap-2">{% include "components/icon.html" with name="phone" size="14" %}<span dir="ltr">{{ site.phone|fa_digits }}</span></a></li>{% endif %}
         {% if site.email %}<li><a href="mailto:{{ site.email }}" class="inline-flex items-center gap-2">{% include "components/icon.html" with name="mail" size="14" %}<span dir="ltr">{{ site.email }}</span></a></li>{% endif %}
         {% if site.address %}<li class="flex items-start gap-2 text-ink-3">{% include "components/icon.html" with name="map" size="14" class="mt-2" %}<span>{{ site.address|linebreaksbr }}</span></li>{% endif %}

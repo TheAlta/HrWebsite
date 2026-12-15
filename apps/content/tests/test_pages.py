@@ -56,6 +56,20 @@ def test_menu_and_whatsapp_come_from_settings(client, demo_site):
     assert "https://wa.me/989120000000?text=" in html
 
 
+def test_instagram_only_contact_details(client, demo_site):
+    site = SiteSettings.objects.get()
+    site.phone = site.email = site.address = site.whatsapp_number = site.working_hours = ""
+    site.linkedin_url = site.telegram_url = ""
+    site.instagram_url = "https://www.instagram.com/example/"
+    site.save()
+    for path, count in (("/", 1), ("/contact/", 2)):
+        html = client.get(path).content.decode()
+        assert html.count(f'href="{site.instagram_url}"') == count
+        assert not any(
+            prefix in html for prefix in ('href="tel:', 'href="mailto:', 'href="https://wa.me/')
+        )
+
+
 def test_whatsapp_url_format(demo_site):
     settings = SiteSettings.objects.get()
     settings.whatsapp_message = ""
