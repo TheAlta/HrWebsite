@@ -5,6 +5,7 @@ from django.urls import reverse
 from playwright.sync_api import expect
 
 from apps.booking.models import Booking
+from apps.content.models import ArticlePage
 from apps.crm.models import Lead
 from apps.events.models import Registration
 from apps.shop.models import DownloadToken
@@ -27,6 +28,23 @@ def assert_conversion(page, event):
         "data-conversion-sent", "1"
     )
     assert page.evaluate("() => window.dataLayer.map(entry => entry.event)") == [event]
+
+
+def test_article_reader(page, site):
+    post = ArticlePage.objects.live().filter(kind="article").first()
+    post.body.append(("heading", "بخش پایانی"))
+    post.body.append(("paragraph", "<p>پایان مقاله</p>"))
+    post.save_revision().publish()
+    page.goto(f"{site}/blog/{post.slug}/")
+    reader = page.locator("[data-reader]")
+    expect(reader.locator(".reader-position")).to_have_text("بخش ۱ از ۲")
+    expect(reader.get_by_text("پایان مقاله")).to_be_hidden()
+    reader.get_by_role("button", name="بخش بعدی").click()
+    expect(reader.get_by_text("پایان مقاله")).to_be_visible()
+    reader.get_by_role("button", name="بخش قبلی").click()
+    reader.get_by_role("button", name="نمایش متن کامل").click()
+    expect(reader.locator(".reader-copy > section:visible")).to_have_count(2)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 def test_consultation_form(page, site):

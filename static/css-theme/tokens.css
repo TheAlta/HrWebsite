@@ -1,5 +1,11 @@
 /* Brand primitives shared by the public site and the Wagtail interface. */
 @font-face {
+  font-family: "Yekan";
+  src: url("../fonts/yekan/Yekan.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Estedad";
   src: url("../fonts/estedad/Estedad-Variable-fa.woff2") format("woff2");
   font-weight: 100 900;
@@ -8,7 +14,7 @@
 }
 
 :root {
-  --az-font: "Estedad", system-ui, sans-serif;
+  --az-font: "Yekan", "Estedad", system-ui, sans-serif;
   --az-navy: #14213d;
   --az-blue: #2e4a7d;
   --az-gold: #c8a048;

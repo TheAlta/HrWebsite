@@ -1,8 +1,10 @@
 {% extends "base.html" %}
-{% load wagtailcore_tags wagtailimages_tags core_tags %}
+{% load static wagtailcore_tags wagtailimages_tags core_tags %}
+
+{% block extra_js %}<script src="{% static 'js/reader.js' %}" defer></script>{% endblock %}
 
 {% block content %}
-<article>
+<article class="journal">
   <header class="under-header relative isolate">
     <div class="container-page max-w-3xl pt-10 pb-2 sm:pt-14">
       {% include "components/breadcrumbs.html" %}
@@ -11,11 +13,12 @@
         {% if page.category %}<a href="{% pageurl page.get_parent %}?category={{ page.category.slug }}" class="muted transition-colors hover:text-ink">{{ page.category.name }}</a>{% endif %}
       </div>
       <h1 class="heading-1 mt-3">{{ page.title }}</h1>
-      <p class="lead mt-4">{{ page.intro }}</p>
       <p class="muted mt-4">
-        {% if page.first_published_at %}<time datetime="{{ page.first_published_at|date:'c' }}">{{ page.first_published_at|jdate }}</time> · {% endif %}{{ page.reading_minutes|fa_digits }} دقیقه مطالعه
+        {% if page.first_published_at %}<time datetime="{{ page.first_published_at|date:'c' }}">{{ page.first_published_at|jdate }}</time>{% endif %}
+        {% if page.kind == "article" %} · {{ page.reading_minutes|fa_digits }} دقیقه مطالعه{% elif page.duration %} · <bdi dir="ltr">{{ page.duration|fa_digits }}</bdi>{% endif %}
         {% if page.episode_number %} · قسمت {{ page.episode_number|fa_digits }}{% endif %}
       </p>
+      <p class="lead journal-lead">{{ page.intro }}</p>
     </div>
   </header>
 
@@ -33,7 +36,20 @@
 
     {% if page.video %}{% include "blocks/video.html" with embed=page.video value=None %}{% endif %}
 
-    {% for block in page.body %}{% include_block block %}{% endfor %}
+    {% if page.body %}
+    <div class="reading-sheet" data-reader>
+      <div class="reader-tools" hidden>
+        <span class="reader-position" aria-live="polite"></span>
+        <button type="button" class="reader-mode"></button>
+      </div>
+      <div class="reader-track" hidden></div>
+      <div class="reader-copy">{% for block in page.body %}{% include_block block %}{% endfor %}</div>
+      <div class="reader-actions" hidden>
+        <button type="button" class="btn btn-secondary btn-sm" data-back>بخش قبلی</button>
+        <button type="button" class="btn btn-primary btn-sm" data-forward>بخش بعدی {% include "components/icon.html" with name="arrow" size="17" %}</button>
+      </div>
+    </div>
+    {% endif %}
 
     {% if page.attachments %}
     <section class="mt-10"><h2 class="heading-2 mb-3">فایل‌های پیوست</h2>{% for block in page.attachments %}{% include_block block %}{% endfor %}</section>
