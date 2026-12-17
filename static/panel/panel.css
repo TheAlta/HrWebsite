@@ -1,0 +1,708 @@
+/* The Wagtail skin uses the same brand tokens as the public site. */
+:root {
+  --w-font-sans: var(--az-font);
+  --w-color-primary: var(--az-navy);
+  --w-color-primary-200: var(--az-blue);
+  --w-color-secondary: var(--az-blue);
+  --w-color-focus: var(--az-gold);
+
+  --hr-panel-ink: var(--az-ink);
+  --hr-panel-muted: var(--az-muted);
+  --hr-panel-paper: var(--az-paper);
+  --hr-panel-glass: var(--az-panel);
+  --hr-panel-edge: var(--az-line);
+  --hr-panel-shadow: var(--az-shadow);
+  --hr-panel-backdrop: var(--az-backdrop);
+}
+
+.w-theme-light { color-scheme: light; }
+.w-theme-dark { color-scheme: dark; }
+.w-theme-system { color-scheme: light dark; }
+
+.wrapper:has(> .hr-admin-shell) {
+  padding-inline-start: 0;
+}
+
+.hr-admin-shell {
+  width: min(100%, 95rem);
+  margin-inline: auto;
+  padding: 1rem clamp(0.65rem, 2.7vw, 2.25rem) 2rem;
+  background: var(--az-backdrop) fixed;
+}
+
+.hr-admin-shell .hr-admin-toolbar {
+  position: sticky;
+  z-index: 120;
+  top: 0.55rem;
+  gap: 0.8rem;
+  background: var(--az-panel);
+  backdrop-filter: var(--az-blur);
+}
+
+.hr-admin-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+  padding-block-start: 1.5rem;
+}
+
+.hr-admin-layout > .content-wrapper {
+  float: none;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  border: 0;
+}
+
+body .hr-admin-layout > #main.content-wrapper > .content {
+  background: transparent;
+}
+
+.hr-admin-layout :is(.hr-workspace, .hr-dashboard) {
+  min-height: 0;
+  padding: 0.85rem 0 1.25rem;
+}
+
+.hr-admin-layout .w-slim-header {
+  border: 1px solid var(--az-line);
+  border-radius: var(--az-radius);
+}
+
+.hr-admin-layout .hr-workspace-surface {
+  margin-block-start: 0.9rem;
+}
+
+.hr-admin-shell:not(:has(.hr-admin-tools[open])) :is(#wagtail-sidebar, .sidebar-nav-toggle--mobile) {
+  display: none;
+}
+
+.hr-admin-tools {
+  position: relative;
+  color: var(--az-link);
+}
+
+.hr-admin-tools > summary {
+  cursor: pointer;
+}
+
+.hr-admin-tools > p {
+  position: absolute;
+  inset-inline-end: 0;
+  width: 12rem;
+  margin-block-start: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--az-line);
+  border-radius: var(--az-control-radius);
+  background: var(--az-popover);
+  box-shadow: var(--az-shadow);
+  font-size: 0.8rem;
+}
+
+.hr-admin-sidebar {
+  position: sticky;
+  top: 5.8rem;
+  padding: 1.3rem 0.8rem;
+  border: 1px solid var(--az-line);
+  border-radius: var(--az-radius);
+  color: var(--az-ink);
+  background: var(--az-panel);
+  backdrop-filter: var(--az-blur);
+  box-shadow: var(--az-shadow);
+}
+
+.hr-admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hr-admin-sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--az-ink);
+  text-decoration: none;
+}
+
+.hr-admin-sidebar .hr-admin-profile {
+  padding: 0 0.55rem 1.2rem;
+}
+
+.hr-admin-avatar {
+  display: grid;
+  flex: 0 0 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--az-navy), var(--az-blue));
+  color: white;
+}
+
+.hr-admin-sidebar .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
+
+.hr-admin-profile small {
+  display: block;
+  color: var(--az-muted);
+}
+
+.hr-admin-profile strong {
+  overflow-wrap: anywhere;
+}
+
+.hr-admin-sidebar nav a {
+  min-height: 2.8rem;
+  padding-inline: 0.9rem;
+  border-radius: 0.9rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.hr-admin-sidebar nav a:is([aria-current], :hover) {
+  background: var(--az-selected);
+}
+
+.hr-admin-sidebar nav a[aria-current] {
+  box-shadow: inset 0 0 0 1px var(--az-line);
+}
+
+.hr-admin-count {
+  display: grid;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  margin-inline-start: auto;
+  place-items: center;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background: var(--az-blue);
+  color: white;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 52rem) {
+  .hr-admin-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .hr-admin-sidebar {
+    position: static;
+    min-width: 0;
+    padding: 0.45rem;
+  }
+
+  .hr-admin-sidebar .hr-admin-profile { display: none; }
+
+  .hr-admin-sidebar nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .hr-admin-shell .hr-admin-toolbar {
+    position: relative;
+    top: auto;
+  }
+}
+
+body:has(#wagtail-sidebar):not(.w-contrast-more) {
+  background: var(--az-backdrop) fixed;
+}
+
+body:not(.w-contrast-more) .sidebar {
+  --w-color-surface-menus: var(--az-popover);
+  --w-color-surface-menu-item-active: var(--az-selected);
+  --w-color-text-label-menus-active: var(--az-ink);
+  --w-color-text-label-menus-default: var(--az-muted);
+  color: var(--az-ink);
+  background: transparent;
+}
+
+body:not(.w-contrast-more) .sidebar__inner {
+  border: 1px solid var(--az-line);
+  background: var(--az-panel);
+  backdrop-filter: var(--az-blur);
+  box-shadow: var(--az-shadow);
+}
+
+body:not(.w-contrast-more) .sidebar-menu-item--active {
+  border-inline-start-color: var(--az-gold);
+  text-shadow: none;
+}
+
+body:not(.w-contrast-more) :is(.sidebar-nav-toggle, .sidebar-close-menu-button) {
+  background: var(--az-panel);
+  color: var(--az-ink);
+}
+
+body:not(.w-contrast-more) :is(.w-slim-header, .w-header, .sidebar-panel) {
+  background: var(--az-panel);
+  border-color: var(--az-line);
+  backdrop-filter: var(--az-blur);
+}
+
+body:not(.w-contrast-more) :is(.w-slim-header-action-button, .w-slim-header .w-field__input > input) {
+  background: var(--az-glass);
+  color: var(--az-ink);
+  border-color: var(--az-line);
+  border-radius: var(--az-control-radius);
+}
+
+body:not(.w-contrast-more) :is(.w-slim-header-action-button, .w-slim-header .w-field__input > input):hover {
+  border-color: var(--az-link);
+}
+
+@media (min-width: 64rem) {
+  body:not(.w-contrast-more) .sidebar:not(.sidebar--mobile) .sidebar__inner {
+    height: calc(100% - 1.5rem);
+    margin: 0.75rem 0.4rem;
+    border-radius: var(--az-radius);
+  }
+}
+
+.sidebar-main-menu__list {
+  padding-inline: 0.45rem;
+}
+
+.sidebar-main-menu__list .sidebar-menu-item {
+  margin-block: 0.2rem;
+  border-radius: 0.75rem;
+}
+
+.sidebar-main-menu__list .sidebar-menu-item__link {
+  border-radius: inherit;
+}
+
+body:not(.w-contrast-more) #main.content-wrapper > .content,
+body.login:not(.w-contrast-more) {
+  background: var(--hr-panel-backdrop) fixed, var(--hr-panel-paper);
+}
+
+body.login:not(.w-contrast-more) .login-form {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--hr-panel-edge);
+  border-radius: var(--az-radius);
+  background: var(--hr-panel-glass);
+  box-shadow: var(--hr-panel-shadow);
+}
+
+.content .listing tbody tr:hover {
+  background-color: var(--w-color-surface-field-inactive);
+}
+
+.hr-workspace {
+  max-width: 86rem;
+  margin-inline: auto;
+  padding: 1.75rem clamp(1rem, 4vw, 3.25rem) 3rem;
+  color: var(--hr-panel-ink);
+}
+
+.hr-workspace-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-end: 1.15rem;
+}
+
+.hr-workspace-heading .icon {
+  width: 1.45rem;
+  height: 1.45rem;
+  color: var(--hr-panel-muted);
+}
+
+.hr-workspace-heading h1 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 700;
+}
+
+.hr-workspace-surface,
+.content #w-editor-form {
+  padding: clamp(0.7rem, 2vw, 1.35rem);
+  border: 1px solid var(--hr-panel-edge);
+  border-radius: var(--az-radius);
+  background: var(--hr-panel-glass);
+  box-shadow: var(--hr-panel-shadow);
+}
+
+.hr-workspace-surface .listing {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.hr-table-frame {
+  overflow-x: auto;
+  border: 1px solid var(--az-line);
+  border-radius: var(--az-control-radius);
+}
+
+.hr-table-frame > .listing {
+  min-width: 34rem;
+}
+
+.hr-table-frame .listing :is(th, td) {
+  padding: 0.7rem 0.9rem;
+}
+
+.hr-table-frame .w-status {
+  border-radius: 999px;
+}
+
+.hr-workspace-surface .listing thead th {
+  background: color-mix(in srgb, var(--hr-panel-glass), var(--hr-panel-edge) 30%);
+}
+
+.hr-workspace-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--hr-panel-muted);
+}
+
+.hr-workspace-empty .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.hr-workspace-empty p {
+  margin: 0;
+}
+
+.hr-lead-board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(10rem, 1fr));
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.2rem 0.65rem;
+}
+
+.hr-lead-column,
+.hr-lead-card {
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--hr-panel-edge);
+  border-radius: 0.9rem;
+  background: var(--hr-panel-glass);
+}
+
+.hr-lead-column h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin: 0 0 0.65rem;
+  color: var(--hr-panel-ink);
+  font-size: 0.88rem;
+}
+
+.hr-lead-column h2 span {
+  padding: 0.1rem 0.45rem;
+  border-radius: 99rem;
+  background: var(--hr-panel-edge);
+  color: var(--hr-panel-ink);
+}
+
+.hr-lead-card + .hr-lead-card {
+  margin-block-start: 0.6rem;
+}
+
+.hr-lead-card h3,
+.hr-lead-card p,
+.hr-lead-column-empty {
+  margin: 0 0 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.hr-lead-card h3 {
+  font-size: 0.88rem;
+}
+
+.hr-lead-card p,
+.hr-lead-column-empty,
+.hr-lead-board-caption {
+  color: var(--hr-panel-muted);
+  font-size: 0.8rem;
+}
+
+.hr-lead-table {
+  margin-block-start: 0.8rem;
+}
+
+.hr-lead-table > summary {
+  cursor: pointer;
+  color: var(--w-color-text-link-default);
+}
+
+/* The site's logo in the sidebar, in place of Wagtail's bird */
+.panel-brand {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--az-ink);
+}
+.panel-brand svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.sidebar .panel-brand {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  padding-inline: 0.4rem;
+}
+
+.panel-sidebar-identity {
+  display: grid;
+  min-width: 0;
+  text-align: start;
+  line-height: 1.5;
+  font-size: 0.75rem;
+}
+
+.panel-sidebar-identity > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-sidebar-identity > span {
+  color: var(--az-muted);
+}
+
+.sidebar--slim .panel-sidebar-identity {
+  display: none;
+}
+.login-logo .panel-brand {
+  color: #14213d;
+}
+.w-theme-dark .login-logo .panel-brand {
+  color: #f4f1e8;
+}
+.login-logo .panel-brand svg {
+  width: 4rem;
+  height: 4rem;
+}
+
+.hr-dashboard {
+  max-width: 86rem;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: 4.25rem clamp(1rem, 4vw, 3.75rem) 3rem;
+  color: var(--hr-panel-ink);
+}
+
+.hr-dashboard-toolbar,
+.hr-dashboard-brand,
+.hr-greeting {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hr-dashboard-toolbar,
+.hr-dashboard .w-panel--dashboard,
+.hr-summary-cards .hr-summary-item > a {
+  border: 1px solid var(--hr-panel-edge);
+  background: var(--hr-panel-glass);
+  box-shadow: var(--hr-panel-shadow);
+}
+
+.hr-dashboard-toolbar {
+  flex-wrap: wrap;
+  padding: 0.8rem 1.2rem;
+  border-radius: 1.3rem;
+}
+
+.hr-dashboard-brand {
+  margin-inline-end: auto;
+  font-weight: 800;
+}
+
+.hr-dashboard-brand svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.hr-greeting {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+}
+
+.hr-greeting h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: inherit;
+}
+
+.hr-greeting p {
+  margin: 0.25rem 0 0;
+  color: var(--hr-panel-muted);
+}
+
+.hr-dashboard-eyebrow,
+.hr-role-chip {
+  color: var(--hr-panel-muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.hr-role-chip {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--hr-panel-edge);
+  border-radius: 99rem;
+  background: var(--hr-panel-glass);
+}
+
+.hr-dashboard .hr-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.hr-dashboard .hr-summary-cards:empty,
+.hr-dashboard .hr-summary-content:empty {
+  display: none;
+}
+
+.hr-dashboard .hr-summary-content {
+  gap: 0.5rem 1.25rem;
+  margin-block: 0.8rem 1.15rem;
+}
+
+.hr-dashboard .hr-summary-content li {
+  margin: 0;
+}
+
+.hr-dashboard .hr-summary-item {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hr-dashboard .hr-summary-cards .hr-summary-item > a {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-height: 6rem;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  color: var(--hr-panel-ink);
+  text-decoration: none;
+}
+
+.hr-dashboard .hr-summary-cards .hr-summary-item > a:hover .hr-summary-label {
+  text-decoration: underline;
+}
+
+.hr-summary-label {
+  padding-inline-end: 1.65rem;
+  color: var(--hr-panel-muted);
+  font-size: 0.85rem;
+}
+
+.hr-summary-item strong {
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+
+.hr-summary-cards .hr-summary-item .icon {
+  position: absolute;
+  inset-block-start: 0.9rem;
+  inset-inline-end: 1rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--hr-panel-muted);
+}
+
+.hr-summary-cards .hr-summary-item small {
+  color: var(--az-muted);
+}
+
+.hr-summary-content .hr-summary-item a {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.hr-summary-content .hr-summary-item .hr-summary-label {
+  padding: 0;
+}
+
+.hr-summary-content .hr-summary-item strong {
+  font-size: inherit;
+}
+
+.hr-dashboard-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.hr-dashboard-panels > :empty {
+  display: none;
+}
+
+.hr-dashboard .w-panel--dashboard {
+  min-width: 0;
+  margin-block: 0;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border-radius: 1.25rem;
+  overflow-x: auto;
+}
+
+.hr-dashboard-search {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 36rem;
+  margin-block-start: 1.5rem;
+}
+
+.hr-dashboard-search .w-field__wrapper {
+  flex: 1;
+  min-width: 0;
+}
+.hr-chart-total {
+  font-weight: 700;
+}
+.hr-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+  height: 10rem;
+  margin: 1rem 0;
+}
+.hr-chart-day {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.3rem;
+}
+.hr-chart-bar {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: linear-gradient(180deg, #c8a048, #2e4a7d);
+}
+.hr-chart-label {
+  font-size: 0.75rem;
+  color: var(--w-color-text-meta);
+}

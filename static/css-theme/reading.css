@@ -1,0 +1,184 @@
+/* Shared rhythm for Persian text entered in the CMS. */
+:where(main) :is(.heading-1,.heading-2,.heading-section,.hello-title,.text-heading,.prose-fa h2,.prose-fa h3) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+main :is(.lead, .prose-fa, .hello-text, .text-quote, .card-body p) {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+main .lead { line-height: 2; }
+main .prose-fa {
+  max-inline-size: 47rem;
+  font-size: clamp(1.075rem, 1rem + .28vw, 1.225rem);
+  line-height: 2.08;
+}
+main :is(.prose-fa,.lead,.hello-text) p + p { margin-block-start: 1em; }
+main :is(.prose-fa,.lead) p:empty { display: none; }
+main .prose-fa :is(strong,b) { font-weight: 700; }
+main .prose-fa :is(ul,ol) { padding-inline-start: 1.35em; }
+main .prose-fa li { margin-block: .52em; padding-inline-start: .25em; }
+main .prose-fa li::marker { color: var(--az-link); font-weight: bold; }
+main .prose-fa ol { list-style-type: persian; }
+main .prose-fa a { text-decoration-color: var(--az-gold); text-underline-offset: .32em; }
+main .prose-fa a:hover { text-decoration-color: currentColor; }
+main :is(.prose-fa h2,.text-heading,article > section > .heading-2) {
+  color: var(--az-ink);
+  font-size: clamp(1.36rem, 1.12rem + .75vw, 1.86rem);
+  font-weight: bold;
+  line-height: 1.7;
+  margin-block: 1.65em .55em;
+  padding-inline-start: .68em;
+  position: relative;
+}
+main :is(.prose-fa h2,.text-heading,article > section > .heading-2)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: .22em;
+  width: 4px;
+  height: 1.18em;
+  background: linear-gradient(var(--az-gold), #e4c990);
+  border-radius: 1rem;
+}
+main :is(.prose-fa h3, .prose-fa p:has(> b:only-child)) {
+  color: var(--az-ink);
+  line-height: 1.8;
+}
+main .prose-fa p:has(> b:only-child) { margin-block-end: .4em; }
+main .prose-fa p:has(> b:only-child) + p { margin-block-start: .45em; }
+main :is(.text-quote,.prose-fa blockquote) {
+  position: relative;
+  margin-block: 2rem;
+  padding: 1.5rem 1.65rem;
+  border: 1px solid var(--az-line);
+  border-inline-start: 3px solid var(--az-gold);
+  border-radius: .7rem;
+  background: linear-gradient(110deg, transparent, rgb(200 160 72 / .09)),var(--az-glass);
+}
+main .text-quote blockquote { font-size: 1.18rem; line-height: 2; }
+main .text-quote figcaption { color: var(--az-muted); }
+main .prose-fa table { display: block; overflow: auto; }
+main .prose-fa :is(td,th) { padding: .65rem; border: 1px solid var(--az-line); }
+main .prose-fa img { height: auto; max-width: 100%; }
+.journal .heading-1 {
+  font-size: clamp(1.72rem, 1.06rem + 2.1vw, 2.65rem);
+  line-height: 1.55;
+}
+.journal header [aria-current="page"] {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-inline-size: min(45vw,22rem);
+}
+.journal header .muted { font-size: .99rem; }
+.journal header .badge { font-size: .93rem; }
+.journal .reader-copy .prose-fa > p:has(> b:first-child:last-child) {
+  padding-inline-start: .9rem;
+  border-inline-start: 2px solid var(--az-line);
+}
+main article > section:has(> .prose-fa), main .reading-panel {
+  background: linear-gradient(125deg, var(--az-glass), transparent), var(--az-glass);
+  border: 1px solid var(--az-line);
+  border-radius: var(--az-radius);
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  box-shadow: 0 8px 26px rgb(0 10 36 / .045);
+}
+main article > section > .heading-2:first-child,
+main .reading-panel > :first-child { margin-block-start: 0; }
+main .reading-panel > :last-child { margin-block-end: 0; }
+main details .prose-fa, main .card .prose-fa { font-size: 1.055rem; }
+main .lead:has(> p + p):not(.about-intro) {
+  border-inline-start: 3px solid var(--az-gold);
+  padding-inline-start: 1.2rem;
+  font-size: clamp(1.08rem, 1rem + .35vw, 1.23rem);
+}
+.journal .journal-lead {
+  border-inline-start: 3px solid var(--az-gold);
+  margin-block-start: 1.65rem;
+  padding-inline-start: 1.15rem;
+  font-size: clamp(1.12rem, 1rem + .45vw, 1.36rem);
+  line-height: 2;
+}
+.reading-sheet {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 7rem;
+  margin-block-start: .9rem;
+  padding: clamp(1.1rem, 4vw, 2.9rem);
+  background: linear-gradient(145deg, rgb(200 160 72 / .06), transparent 30%),var(--az-panel);
+  border: 1px solid var(--az-line);
+  border-radius: var(--az-radius);
+  box-shadow: var(--az-shadow);
+}
+.reading-sheet::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  top: -.56rem;
+  width: 5.2rem;
+  height: 1.1rem;
+  transform: translateX(50%);
+  border: 1px solid #af914f;
+  border-radius: .42rem;
+  background: linear-gradient(172deg, #f8eaca, #cbab64 56%, #aa8745);
+  box-shadow: inset 0 2px 2px #fff6, 0 3px 7px #38260720;
+}
+.reader-tools, .reader-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.reader-tools { color: var(--az-muted); font-size: 1rem; }
+.reader-mode {
+  cursor: pointer;
+  padding: .45rem .9rem;
+  color: var(--az-link);
+  border-radius: 2rem;
+  background: var(--az-selected);
+}
+.reader-mode:hover { box-shadow: inset 0 0 0 1px var(--az-link); }
+.reader-track { display: flex; gap: .55rem; margin-block: .55rem 1rem; }
+.reader-track button {
+  flex: 1;
+  cursor: pointer;
+  display: flex;
+  gap: .45rem;
+  color: var(--az-muted);
+  font-size: .95rem;
+  align-items: center;
+  min-height: 1.65rem;
+}
+.reader-track button::after {
+  content: "";
+  flex: 1;
+  height: .23rem;
+  border-radius: 1rem;
+  background: var(--az-line);
+}
+.reader-track .passed::after { background: var(--az-link); }
+.reader-track [aria-current="step"] { color: var(--az-ink); font-weight: bold; }
+.reader-track [aria-current="step"]::after, .reader-track button:hover::after { background: var(--az-gold); }
+.reader-actions { margin-top: 1.65rem; padding-top: 1.4rem; border-top: 1px solid var(--az-line); }
+.reader-actions button:disabled { opacity: .44; cursor: default; }
+.reading-sheet [hidden] { display: none; }
+.reader-copy > section:focus { outline: none; }
+.reader-copy :is(.text-heading,.prose-fa):first-child, .reader-copy .prose-fa:first-child > :first-child { margin-block-start: 0; }
+.reader-copy > section:not(.reader-inactive) ~ section:not(.reader-inactive) { margin-top: 2.5rem; }
+@media screen {
+  .reader-copy > .reader-inactive { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reader-copy > section:not(.reader-inactive) { animation: turn-section .32s ease-out; }
+  @keyframes turn-section {
+    from { opacity: .3; transform: translate(10px,4px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media print {
+  .reading-sheet :is(.reader-tools,.reader-track,.reader-actions), .reading-sheet::before { display: none; }
+  .reading-sheet { box-shadow: none; border: none; padding: 0; }
+}

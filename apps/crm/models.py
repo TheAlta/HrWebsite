@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.html import format_html_join
 from modelcluster.fields import ParentalKey
 from modelcluster.models import ClusterableModel
 from wagtail.admin.forms import WagtailAdminModelForm
@@ -36,6 +37,13 @@ class LeadAdminForm(WagtailAdminModelForm):
             if form.instance.pk is None and form.has_changed() and self.for_user:
                 form.instance.author = self.for_user
         return super().save(commit)
+
+
+class LeadDetailsPanel(FieldPanel):
+    def format_value_for_display(self, value):
+        return format_html_join(
+            "", "<div><strong>{}</strong> — {}</div>", Lead(payload=value).payload_display()
+        )
 
 
 class Lead(ClusterableModel):
@@ -79,7 +87,7 @@ class Lead(ClusterableModel):
             ],
             heading="متقاضی",
         ),
-        FieldPanel("payload", read_only=True),
+        LeadDetailsPanel("payload", heading="جزئیات درخواست", read_only=True),
         MultiFieldPanel(
             [FieldPanel("source_url", read_only=True), FieldPanel("utm", read_only=True)],
             heading="منبع",
@@ -153,9 +161,28 @@ class ConsultationPage(BasePage):
     class Meta:
         verbose_name = "درخواست مشاوره"
 
+    # A suggested note from a link is kept short; the visitor can still edit it
+    SUGGESTED_NOTE_LENGTH = 300
+
     def get_context(self, request, *args, **kwargs):
         from .forms import ConsultationForm
 
         context = super().get_context(request, *args, **kwargs)
-        context["form"] = kwargs.get("form") or ConsultationForm()
+        context["form"] = kwargs.get("form") or ConsultationForm(initial=self.suggested(request))
         return context
+
+    def suggested(self, request):
+        """A link may suggest one known topic and a short note — the home page quiz's
+        result does (REPORT #058). Only an initial value: nothing is saved from it."""
+        from .forms import TOPICS
+
+        initial = {}
+        if request.GET.get("audience") == "individual":
+            initial["audience"] = "individual"
+        topic = request.GET.get("topic")
+        if topic in dict(TOPICS):
+            initial.update(topics=[topic], audience="corporate")
+        note = request.GET.get("note", "").strip()[: self.SUGGESTED_NOTE_LENGTH]
+        if note:
+            initial["description"] = note
+        return initial

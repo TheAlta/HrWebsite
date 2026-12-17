@@ -5,6 +5,7 @@ from django.urls import reverse
 from playwright.sync_api import expect
 
 from apps.booking.models import Booking
+from apps.content.models import ArticlePage
 from apps.crm.models import Lead
 from apps.events.models import Registration
 from apps.shop.models import DownloadToken
@@ -20,13 +21,40 @@ def assert_accessible(page):
     assert results.violations_count == 0, results.generate_report()
 
 
+def assert_conversion(page, event):
+    # The app marks handled conversions, including hidden ones. Use a locator
+    # assertion so waiting does not require page-side eval under the site's CSP.
+    expect(page.locator(f'[data-conversion="{event}"]')).to_have_attribute(
+        "data-conversion-sent", "1"
+    )
+    assert page.evaluate("() => window.dataLayer.map(entry => entry.event)") == [event]
+
+
+def test_article_reader(page, site):
+    post = ArticlePage.objects.live().filter(kind="article").first()
+    post.body.append(("heading", "بخش پایانی"))
+    post.body.append(("paragraph", "<p>پایان مقاله</p>"))
+    post.save_revision().publish()
+    page.goto(f"{site}/blog/{post.slug}/")
+    reader = page.locator("[data-reader]")
+    expect(reader.locator(".reader-position")).to_have_text("بخش ۱ از ۲")
+    expect(reader.get_by_text("پایان مقاله")).to_be_hidden()
+    reader.get_by_role("button", name="بخش بعدی").click()
+    expect(reader.get_by_text("پایان مقاله")).to_be_visible()
+    reader.get_by_role("button", name="بخش قبلی").click()
+    reader.get_by_role("button", name="نمایش متن کامل").click()
+    expect(reader.locator(".reader-copy > section:visible")).to_have_count(2)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def test_consultation_form(page, site):
     page.goto(f"{site}/consultation/")
     assert_accessible(page)
     form = page.locator("#consultation-form")  # the footer has its own mobile field
-    form.get_by_text("سازمانم").click()
-    form.get_by_text("ارزیابی عملکرد").first.click()
+    form.get_by_text("سازمانی", exact=True).click()
+    form.get_by_text("تماس آشنایی", exact=True).click()
     form.get_by_role("button", name="مرحله بعد").click()
+    form.get_by_text("ارزیابی عملکرد").first.click()
     form.get_by_label("نام سازمان").fill("شرکت نمونه")
     form.get_by_role("button", name="مرحله بعد").click()
     form.get_by_label("نام و نام خانوادگی").fill("مریم احمدی")
@@ -36,11 +64,11 @@ def test_consultation_form(page, site):
     expect(page.get_by_text("درخواست شما ثبت شد", exact=True)).to_be_visible()
     lead = Lead.objects.get()
     assert lead.name == "مریم احمدی"
-    page.wait_for_function("window.dataLayer && window.dataLayer.length > 0")
-    assert page.evaluate("window.dataLayer.map(e => e.event)") == ["generate_lead"]
+    assert_conversion(page, "generate_lead")
 
 
-def test_booking_a_paid_session(page, site, login):
+def test_booking_a_paid_session(page, site, login, settings):
+    settings.MANUAL_CONSULTATIONS = False
     login(next_url="/booking/")
     assert_accessible(page)
     page.get_by_role("link", name="انتخاب زمان").first.click()
@@ -71,8 +99,7 @@ def test_buying_a_digital_book(page, site, login):
     login(next_url="/checkout/")
     page.get_by_role("button", name="پرداخت").click()
     pay_at_the_test_bank(page)
-    page.wait_for_function("window.dataLayer && window.dataLayer.length > 0")
-    assert page.evaluate("window.dataLayer.map(e => e.event)") == ["purchase"]
+    assert_conversion(page, "purchase")
 
     token = DownloadToken.objects.get()
     page.goto(f"{site}/account/downloads/")

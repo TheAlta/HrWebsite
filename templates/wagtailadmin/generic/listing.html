@@ -1,0 +1,14 @@
+{% extends "wagtailadmin/generic/listing.html" %}
+{% load wagtailadmin_tags %}
+
+{% block listing %}
+    <section class="hr-workspace">
+        <header class="hr-workspace-heading">
+            {% if header_icon %}{% icon name=header_icon %}{% endif %}
+            <h1>{{ page_title|default:header_title }}</h1>
+        </header>
+        <div class="hr-workspace-surface">
+            {{ block.super }}
+        </div>
+    </section>
+{% endblock %}

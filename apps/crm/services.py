@@ -2,13 +2,14 @@
 
 from datetime import timedelta
 
+from django.conf import settings
 from django.urls import reverse
 from django.utils import timezone
 
 from apps.content.models import SiteSettings
 from apps.notifications.services import send_email, send_sms
 
-from .models import Lead, LeadNote
+from .models import Lead, LeadNote, LeadType
 
 RATE_WINDOW = timedelta(minutes=10)
 MAX_LEADS_PER_IP = 5
@@ -51,12 +52,15 @@ def notify_new_lead(lead: Lead, site_settings, request=None):
         send_sms(lead.mobile, "lead_received", {"token10": lead.name.split()[0]})
 
     # Admin: email with full details + short SMS
-    if site_settings.notify_email:
+    recipient = site_settings.notify_email
+    if lead.type == LeadType.CONSULTATION and settings.CONSULTATION_NOTIFY_EMAIL:
+        recipient = settings.CONSULTATION_NOTIFY_EMAIL
+    if recipient and settings.EMAIL_BACKEND != "django.core.mail.backends.dummy.EmailBackend":
         admin_url = (
             request.build_absolute_uri(lead_admin_url(lead)) if request else lead_admin_url(lead)
         )
         send_email(
-            site_settings.notify_email,
+            recipient,
             f"سرنخ جدید: {lead.get_type_display()} — {lead.name}",
             "crm/email/new_lead.txt",
             {"lead": lead, "admin_url": admin_url},

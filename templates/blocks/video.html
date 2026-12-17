@@ -1,8 +1,11 @@
 {% if embed %}
-<figure class="my-8">
-  <div class="aspect-video overflow-hidden rounded-(--radius-card) bg-slate-900">
+<figure class="{% if home_video %}card p-4{% else %}my-8{% endif %}">
+  <div class="aspect-video overflow-hidden rounded-(--radius-card) bg-plum">
     <iframe src="{{ embed.embed_url }}" title="{% firstof value.caption 'ویدئو' %}" class="h-full w-full" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-  {% if value.caption %}<figcaption class="muted mt-2 text-center">{{ value.caption }}</figcaption>{% endif %}
+  {% if value.caption %}<figcaption class="{% if home_video %}mt-4 font-semibold text-ink{% else %}muted mt-2 text-center{% endif %}">{{ value.caption }}</figcaption>{% endif %}
+  {% if embed.provider == "aparat" %}
+    <a class="link-accent mt-2 inline-flex text-sm" href="https://www.aparat.com/v/{{ embed.video_id }}" target="_blank" rel="noopener noreferrer">مشاهده در آپارات</a>
+  {% endif %}
 </figure>
 {% endif %}

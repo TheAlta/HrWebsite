@@ -272,6 +272,14 @@ class BookingPage(RoutablePageMixin, BasePage):
 
     @path("")
     def index_route(self, request):
+        if settings.MANUAL_CONSULTATIONS:
+            from django.shortcuts import redirect
+
+            from apps.crm.models import ConsultationPage
+
+            page = ConsultationPage.objects.live().public().first()
+            if page:
+                return redirect(page.url + "?audience=individual#consultation-form")
         return self.render(
             request, context_overrides={"session_types": SessionType.objects.filter(is_active=True)}
         )
@@ -280,10 +288,14 @@ class BookingPage(RoutablePageMixin, BasePage):
     def slots_route(self, request, type_id):
         from . import views
 
+        if settings.MANUAL_CONSULTATIONS:
+            return self.index_route(request)
         return views.slots(request, self, type_id)
 
     @path("<int:type_id>/confirm/", name="confirm")
     def confirm_route(self, request, type_id):
         from . import views
 
+        if settings.MANUAL_CONSULTATIONS:
+            return self.index_route(request)
         return views.confirm(request, self, type_id)
